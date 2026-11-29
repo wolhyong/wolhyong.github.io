@@ -1709,8 +1709,8 @@ table { border-collapse: collapse; width: 100%; }
     grid-template-columns: 1fr;
   }
 
-  .hero-visual {
-    order: -1;
+  .code-window-body {
+    padding-bottom: 1.9rem;
   }
 
   .featured-post .post-card {
