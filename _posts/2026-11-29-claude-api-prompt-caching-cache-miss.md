@@ -2,7 +2,7 @@
 layout: post
 title: "Claude API 프롬프트 캐싱, 붙였는데 cache_read_input_tokens가 0인 이유"
 description: "cache_control을 달았는데 캐시를 한 번도 읽지 않는 경우가 많습니다. 최소 토큰·TTL·접두사 변경·20블록 룩백 네 가지 원인과 4만 토큰 프롬프트의 실제 절감액을 계산했습니다."
-date: 2026-11-29 14:30:00 +0900
+date: 2026-11-29 14:00:00 +0900
 category: claude-api
 tags: [claude-api, prompt-caching, anthropic, llm-cost, python]
 level: intermediate
