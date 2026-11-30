@@ -187,12 +187,10 @@ job 사이에는 파일시스템이 남지 않으므로 패치는 artifact로 �
 
 예전 블로그 글을 그대로 따라 하면 명령이 거부되는 경우가 있다. 최근에 바뀐 것만 추리면 이렇다.
 
-| 설정 | 지금 | 대신 |
-| --- | --- | --- |
-| `--full-auto` | 지원 종료 | workspace-write 샌드박스 |
-| untrusted 승인 정책 | 폐기, 시작 실패 가능 | 그 줄 삭제 |
-| 권한 프로필 + 샌드박스 | 같이 쓰면 실패 | 하나만 |
-| Windows 러너 | 샌드박스 없음 | unsafe만 |
+- `--full-auto`는 지원 종료. `--sandbox workspace-write`로 바꾸거나 `--approve-for-me`를 쓴다.
+- `approval_policy = "untrusted"`는 폐기됐다. 설정 파일이나 프로필에 남아 있으면 클라이언트가 시작되지 않을 수 있으니 지운다.
+- `permission-profile`과 `sandbox`를 같이 넘기면 시작 전에 실패한다. 하나만 쓴다.
+- Windows 러너는 샌드박스가 없어 `safety-strategy: unsafe`가 유일한 선택지다.
 
 `--full-auto`는 편해서 많은 스크립트에 남아 있다. 지금은 `codex exec`가 기본으로 읽기 전용 샌드박스를 쓰고, 쓰기가 필요하면 `--sandbox workspace-write`를 명시해야 한다. `danger-full-access`는 격리된 컨테이너 안에서만 쓴다.
 
