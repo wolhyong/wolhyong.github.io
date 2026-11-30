@@ -19,6 +19,7 @@ image: "/assets/images/posts/2026-11-30-codex-ci-key-boundary.png"
 
 문제의 예제는 대략 이렇게 생겼다. 지금은 `archived` 처리된 cookbook의 자동 수정 레시피다.
 
+{% raw %}
 ```yaml
 on:
   workflow_run:
@@ -33,14 +34,15 @@ jobs:
   auto-fix:
     runs-on: ubuntu-latest
     env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # job 전체에 키가 있다
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # job 전체에 키
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}   # 실패한 브랜치의 코드
-      - run: npm ci                                        # 그 브랜치의 설치 스크립트
+          ref: ${{ github.event.workflow_run.head_sha }}   # 실패한 브랜치
+      - run: npm ci                                        # 그 브랜치의 설치
       - uses: openai/codex-action@v1
 ```
+{% endraw %}
 
 문서에 달린 경고문을 옮기면 이렇다. "이 워크플로는 API 키를 job 전체에 노출하고, 저장소가 제어하는 코드 실행과 저장소 쓰기 권한을 한 job에 묶는다. 그 자격 증명과 권한 배치를 그대로 복사하지 마라."
 
@@ -92,6 +94,7 @@ codex exec "테스트 실패 원인만 요약해" -o /tmp/summary.md
 
 `openai/codex-action@v1`은 Codex CLI를 설치하고, Responses API로 가는 로컬 프록시를 띄운 뒤 CLI를 그 프록시에 붙인다. 키는 액션 입력으로만 들어가고 CLI 환경변수에는 남지 않는다. PR 리뷰를 붙이는 최소 구성은 이 정도다.
 
+{% raw %}
 ```yaml
 name: PR review
 on:
@@ -119,6 +122,7 @@ jobs:
           prompt: |
             이 PR이 바꾼 부분만 검토해. 버그, 경계 조건, 빠진 테스트 위주로 짧게.
 ```
+{% endraw %}
 
 `permission-profile`은 파일시스템과 네트워크 권한을 따로 적는 방식으로, 쓰기가 필요한 워크플로에는 `:workspace`, 읽기만 필요하면 `:read-only`를 준다. 아직 beta라 Codex CLI `0.138.0` 이상이 필요하고, `sandbox` 입력과는 같이 쓸 수 없다. 둘 다 넘기면 Codex가 시작하기 전에 실패한다.
 
@@ -132,6 +136,7 @@ jobs:
 
 ![CI 자동 수정에서 키와 쓰기 권한을 다른 job으로 분리한 구조](/assets/images/posts/2026-11-30-codex-ci-key-boundary.png)
 
+{% raw %}
 ```yaml
 jobs:
   generate_fix:
@@ -183,6 +188,7 @@ jobs:
           name: codex-fix-patch
       - run: git apply codex.patch
 ```
+{% endraw %}
 
 job 사이에는 파일시스템이 남지 않으므로 패치는 artifact로 넘긴다. `open_pr` 쪽에는 `openai-api-key`가 없다. 여기서 실제 PR 생성은 `peter-evans/create-pull-request` 같은 액션으로 이어 붙이면 된다.
 
