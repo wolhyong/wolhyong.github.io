@@ -55,19 +55,29 @@ jobs:
 CI에 붙이기 전에 CLI가 출력을 어떻게 나누는지부터 알아야 한다. `codex exec`는 진행 상황을 `stderr`로 흘리고, 최종 에이전트 메시지만 `stdout`으로 내보낸다. 그래서 아래처럼 받으면 로그가 섞이지 않는다.
 
 ```bash
-codex exec "지난 10개 커밋으로 릴리스 노트를 만들어" > release-notes.md
+codex exec "지난 10개 커밋으로 릴리스 노트를 만들어" \
+  > release-notes.md
 ```
 
 기계가 읽을 출력이 필요하면 `--json`을 붙인다. `stdout`이 JSON Lines 스트림으로 바뀌고, 이벤트마다 한 줄씩 나온다.
 
 ```bash
-codex exec --json "저장소 구조를 요약해" | jq -c 'select(.type=="turn.completed")'
+codex exec --json "저장소 구조를 요약해" \
+  | jq -c 'select(.type=="turn.completed")'
 ```
 
-이벤트 타입은 `thread.started`, `turn.started`, `turn.completed`, `turn.failed`, `item.*`, `error`다. `item`에는 에이전트 메시지, 추론, 명령 실행, 파일 변경, MCP 도구 호출, 웹 검색, 계획 갱신이 들어간다. 마지막 줄의 `turn.completed`에는 토큰 사용량이 함께 온다.
+이벤트 타입은 `thread.started`, `turn.started`, `turn.completed`, `turn.failed`, `item.*`, `error`다. `item`에는 에이전트 메시지, 추론, 명령 실행, 파일 변경, MCP 도구 호출, 웹 검색, 계획 갱신이 들어간다. 마지막 줄의 `turn.completed`에는 토큰 사용량이 함께 온다. 한 줄로 오는 값인데, 풀어 쓰면 이렇다.
 
 ```json
-{"type":"turn.completed","usage":{"input_tokens":24763,"cached_input_tokens":24448,"output_tokens":122,"reasoning_output_tokens":0}}
+{
+  "type": "turn.completed",
+  "usage": {
+    "input_tokens": 24763,
+    "cached_input_tokens": 24448,
+    "output_tokens": 122,
+    "reasoning_output_tokens": 0
+  }
+}
 ```
 
 최종 메시지만 파일로 받고 싶으면 `-o`(`--output-last-message`)를 쓴다. 파일에 쓰면서 `stdout`에도 같이 출력되므로, 다음 스텝이 파일을 읽게 하면 파싱이 안정된다.
