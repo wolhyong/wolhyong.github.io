@@ -42,12 +42,14 @@ image: "/assets/images/posts/2026-12-01-copilot-instructions-not-applied.png"
 
 하네스와 모델은 별개다. 세션에서 Claude 모델을 골랐다고 Claude 하네스로 바뀌는 게 아니고, Copilot 하네스를 골랐다고 파일이 클라우드로 올라가는 것도 아니다. 새 세션을 열 때 나오는 Session Target(하네스 선택)에 무엇이 찍혀 있는지부터 본다.
 
-두 하네스가 읽는 지침 파일 위치가 다르다.
+두 하네스가 읽는 지침 파일 위치가 다르다. 프로젝트 지침은 둘 다 `.github/copilot-instructions.md`나 `AGENTS.md`를 읽지만, 개인 지침은 저장 위치가 갈린다.
 
-| 하네스 | 프로젝트 지침 | 사용자 지침 |
-| --- | --- | --- |
-| Copilot (기본) | `.github/copilot-instructions.md`, `AGENTS.md` | `~/.copilot/copilot-instructions.md` |
-| Local (2027-02 제거) | `.github/copilot-instructions.md`, `AGENTS.md`, `CLAUDE.md` | VS Code 프로필의 Prompts and Instructions |
+| 하네스 | 개인 지침 위치 |
+| --- | --- |
+| Copilot (기본) | `~/.copilot/` 아래 |
+| Local (제거 예정) | VS Code 프로필 |
+
+Copilot 하네스는 `~/.copilot/copilot-instructions.md`와 `~/.copilot/instructions/**/*.instructions.md`를 본다. Local 하네스는 VS Code 프로필의 Prompts and Instructions 항목에 넣은 파일을 읽었다.
 
 개인 지침을 VS Code 프로필에 넣어 쓰던 사람이 Copilot 하네스로 넘어오면 여기서 걸린다. 하네스의 사용자 폴더는 VS Code 프로필 저장소와 별개이고, Settings Sync로 따라오지 않는다. 개인 지침을 계속 쓰려면 `~/.copilot/` 아래로 옮겨야 한다.
 
@@ -69,22 +71,22 @@ Local 하네스 기준으로 `github.copilot.chat.codeGeneration.useInstructionF
 
 `.instructions.md` 파일에 `applyTo`가 없으면 자동으로 붙지 않는다. 전체에 적용하려면 `**`를 쓴다. 그리고 글롭 패턴은 지침 파일이 있는 폴더가 아니라 **워크스페이스 루트** 기준이다. 이 기준을 착각해서 `tests/**/*.py`를 `.github/instructions` 안에 있는 파일에 적어두고 왜 안 붙냐고 묻는 경우가 흔하다.
 
-| 패턴 | 매칭 | 매칭 안 됨 |
-| --- | --- | --- |
-| `*.py` | `app.py` (루트) | `src/app.py` |
-| `src/*.py` | `src/app.py` | `src/api/routes.py` |
-| `src/**/*.py` | `src/app.py`, `src/api/routes.py` | `tests/test_app.py` |
+| 패턴 | 잡는 파일 |
+| --- | --- |
+| `*.py` | 루트의 `app.py`만. `src/app.py`는 놓침 |
+| `src/*.py` | `src/app.py`만. `src/api/routes.py`는 놓침 |
+| `src/**/*.py` | 하위 폴더까지 전부 |
 
 `src/*.py`가 하위 폴더까지 잡아줄 것 같지만 아니다. 한 단계 아래는 `**`를 붙여야 한다.
 
 Local 세션에는 `description`만 적어두면 작업 내용과 맞을 때 모델이 골라 읽는 경로도 있다. 다만 description은 applyTo에 붙는 추가 조건이 아니다. 파일 범위를 좁히려면 패턴을 써야 한다.
 
-| 설정 | 켜는 대상 |
-| --- | --- |
-| `chat.includeApplyingInstructions` | applyTo 패턴으로 붙는 지침 |
-| `chat.useAgentsMdFile` | 워크스페이스 루트의 `AGENTS.md` |
-| `chat.useNestedAgentsMdFiles` | 하위 폴더의 `AGENTS.md` |
-| `chat.includeReferencedInstructions` | 링크로 참조한 지침 |
+지침 종류마다 포함을 켜는 설정이 따로 있다.
+
+- `chat.includeApplyingInstructions` — applyTo 패턴으로 붙는 지침
+- `chat.useAgentsMdFile` — 워크스페이스 루트의 `AGENTS.md`
+- `chat.useNestedAgentsMdFiles` — 하위 폴더의 `AGENTS.md`
+- `chat.includeReferencedInstructions` — 링크로 참조한 지침
 
 `AGENTS.md`를 루트에 두고도 안 붙는다면 `chat.useAgentsMdFile`이 꺼져 있는 경우가 많다. 하위 폴더 것은 또 따로 켜야 한다.
 
@@ -98,9 +100,9 @@ GitHub.com의 Copilot Chat은 개인, 저장소, 조직 순으로 우선순위�
 
 | 클라이언트 | 순서 | 비고 |
 | --- | --- | --- |
-| GitHub.com Copilot Chat | 개인 > 저장소 > 조직 | 셋 다 전달됨 |
-| VS Code Chat | 일반 우선순위 없음 | 합쳐서 전달 |
-| Copilot CLI | 일반 우선순위 없음 | 같은 파일 중복만 제거 |
+| GitHub.com | 개인 > 저장소 > 조직 | 셋 다 전달 |
+| VS Code | 정해진 순서 없음 | 합쳐서 전달 |
+| Copilot CLI | 정해진 순서 없음 | 같은 파일만 중복 제거 |
 
 그래서 "조직 지침이 저장소 지침을 덮으니 저장소 쪽은 지워도 된다"는 식으로 이해하면 안 된다. 지워야 할 건 지우고, 남길 규칙은 충돌하지 않게 쓴다. 6개월 전에 지운 줄 알았던 규칙이 다른 파일에 남아 있어서 계속 이기는 경우도 있다.
 
