@@ -74,8 +74,10 @@ Local 하네스 기준으로 `github.copilot.chat.codeGeneration.useInstructionF
 | 패턴 | 잡는 파일 |
 | --- | --- |
 | `*.py` | 루트의 `app.py`만. `src/app.py`는 놓침 |
-| `src/*.py` | `src/app.py`만. `src/api/routes.py`는 놓침 |
+| `src/*.py` | `src/app.py`만. 한 단계 더 들어가면 놓침 |
 | `src/**/*.py` | 하위 폴더까지 전부 |
+
+`src/api/routes.py`를 잡으려면 `src/**/*.py`여야 한다.
 
 `src/*.py`가 하위 폴더까지 잡아줄 것 같지만 아니다. 한 단계 아래는 `**`를 붙여야 한다.
 
@@ -138,10 +140,11 @@ Copilot 코드 리뷰는 PR의 head 브랜치에서 지침을 읽는다. base �
 ```md
 # 이 저장소에서 지킬 것
 
-- HTTP 핸들러는 `src/api/routes` 아래에만 추가한다.
-- DB 접근은 `src/repositories`를 거친다. 핸들러에서 ORM을 직접 부르지 않는다.
-- 동작이 바뀌면 테스트를 함께 고치고 `npm test -- <파일>`로 해당 파일만 돌린다.
-- 새 패키지를 추가하기 전에 `package.json`에 이미 있는 대안을 먼저 확인한다.
+- HTTP 핸들러: src/api/routes 아래에만 둔다.
+- DB 접근: src/repositories를 거친다.
+- 핸들러에서 ORM 직접 호출 금지.
+- 동작 변경 시 테스트도 같이 고친다.
+- 새 패키지는 package.json의 대안을 먼저 본다.
 ```
 
 파일 종류별 규칙은 따로 빼고 `applyTo`를 붙인다.
