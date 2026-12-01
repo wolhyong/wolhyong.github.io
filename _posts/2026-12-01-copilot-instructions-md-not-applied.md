@@ -77,9 +77,7 @@ Local 하네스 기준으로 `github.copilot.chat.codeGeneration.useInstructionF
 | `src/*.py` | `src/app.py`만. 한 단계 더 들어가면 놓침 |
 | `src/**/*.py` | 하위 폴더까지 전부 |
 
-`src/api/routes.py`를 잡으려면 `src/**/*.py`여야 한다.
-
-`src/*.py`가 하위 폴더까지 잡아줄 것 같지만 아니다. 한 단계 아래는 `**`를 붙여야 한다.
+`src/api/routes.py`를 잡으려면 `src/**/*.py`여야 한다. `src/*.py`가 하위 폴더까지 잡아줄 것 같지만 아니다.
 
 Local 세션에는 `description`만 적어두면 작업 내용과 맞을 때 모델이 골라 읽는 경로도 있다. 다만 description은 applyTo에 붙는 추가 조건이 아니다. 파일 범위를 좁히려면 패턴을 써야 한다.
 
@@ -127,9 +125,9 @@ Copilot 코드 리뷰는 PR의 head 브랜치에서 지침을 읽는다. base �
 - **Chat 우클릭 → Diagnostics** — 로드된 지침 파일 목록과 오류를 보여준다. 파일이 아예 안 뜨면 발견 단계다.
 - **`Chat: Configure Instructions`** — 지침 목록을 보여주고, 항목에 마우스를 올리면 출처 위치가 뜬다. 내 프로필에서 온 건지 워크스페이스에서 온 건지 구분할 때 쓴다. 같은 목록을 편집기에서 열려면 `Chat: Open Customizations`를 쓴다.
 - **Chat Debug view** — 요청에 실제로 들어간 시스템 프롬프트를 볼 수 있다. 여기에도 지침이 없으면 포함 단계에서 빠진 것이다.
+- **Agent Debug Logs** — 미리보기 기능이다. `chat.agentHost.agentDebugLog.enabled`를 먼저 켜야 기록되고, 지나간 세션은 소급해서 잡히지 않는다. Local 세션이면 `github.copilot.chat.agentDebugLog.fileLogging.enabled`를 쓰고 창을 다시 연다.
 
 에이전트가 지침을 매번 미리 받는 게 아니라 필요할 때 직접 읽어오는 경우도 있다. 이때는 응답의 도구 호출 내역에 파일 읽기가 찍힌다. References에 없다고 바로 실패로 단정하지 말고 도구 호출까지 같이 본다.
-- **Agent Debug Logs** — 미리보기 기능이다. `chat.agentHost.agentDebugLog.enabled`를 먼저 켜야 기록되고, 지나간 세션은 소급해서 잡히지 않는다. Local 세션이면 `github.copilot.chat.agentDebugLog.fileLogging.enabled`를 쓰고 창을 다시 연다.
 
 로그에는 프롬프트, 소스 코드, 파일 경로가 그대로 들어간다. 이슈에 올리거나 남에게 보여줄 때 키나 사내 경로가 섞이지 않았는지 확인한다.
 
