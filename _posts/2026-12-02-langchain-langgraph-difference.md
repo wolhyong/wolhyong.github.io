@@ -20,16 +20,17 @@ image: "/assets/images/posts/2026-12-02-langchain-langgraph-difference.png"
 한국어로 된 랭체인 글 대부분이 2025년 초·중반에 쓰였다. 그 글들의 `pip install langchain`을 그대로 따라 하면 지금은 첫 import에서 막힌다. `langchain.chains`가 패키지에서 빠졌기 때문이다.
 
 ```text
-ModuleNotFoundError: No module named 'langchain.chains'
+ModuleNotFoundError:
+No module named 'langchain.chains'
 ```
 
 `LLMChain`, `ConversationChain`, 검색기, 인덱싱 API, `hub`는 전부 `langchain-classic`으로 옮겨졌다. 예전 코드를 살리려면 패키지를 하나 더 설치하고 import 경로를 `langchain_classic.*`로 바꾼다. 에이전트만 새로 만든다면 이 패키지는 필요 없다.
 
-| 패키지 | 이 글의 버전 | 설치 이유 |
+| 패키지 | 버전 | 용도 |
 | --- | --- | --- |
 | `langchain` | 1.5.2 | `create_agent`, 미들웨어 |
-| `langgraph` | 1.2.25 | `StateGraph`, 체크포인터, `interrupt` |
-| `langchain-classic` | 1.1.0 | 0.x 체인·검색기 이관용(선택) |
+| `langgraph` | 1.2.25 | `StateGraph`, 체크포인터 |
+| `langchain-classic` | 1.1.0 | 0.x 체인 이관(선택) |
 
 파이썬 버전도 확인한다. 1.0 이관 문서에는 3.10 이상이라고 적혀 있지만, 지금 최신인 1.5.2의 PyPI 메타데이터는 `>=3.11`을 요구한다. 3.10 환경에서 1.5.2를 설치하면 해석 단계에서 거절된다. 도커 이미지를 예전 것으로 쓰고 있다면 여기서 먼저 걸린다.
 
@@ -78,16 +79,19 @@ def refund(order_id: str, amount: int) -> str:
     """결제를 취소하고 환불을 접수한다."""
     return f"{order_id} {amount}원 환불 접수"
 
+approval = HumanInTheLoopMiddleware(interrupt_on={"refund": True})
+
 agent = create_agent(
     model="claude-sonnet-4-6",
     tools=[get_order, refund],
     system_prompt="환불 담당자다. 주문을 먼저 조회하고, 결제 금액을 넘겨 환불하지 않는다.",
-    middleware=[HumanInTheLoopMiddleware(interrupt_on={"refund": True})],
+    middleware=[approval],
     checkpointer=InMemorySaver(),
 )
 
 config = {"configurable": {"thread_id": "cust-77"}}
-run = agent.invoke({"messages": [{"role": "user", "content": "A-1024 환불해줘"}]}, config, version="v2")
+question = {"messages": [{"role": "user", "content": "A-1024 환불해줘"}]}
+run = agent.invoke(question, config, version="v2")
 print(run.interrupts)  # refund 호출이 승인 대기로 멈춘다
 
 run = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), config, version="v2")
@@ -101,8 +105,10 @@ print(run.value["messages"][-1].content)
 멈춘 상태를 확인하면 이런 값이 나온다.
 
 ```text
-Interrupt(value={'action_requests': [{'name': 'refund', 'args': {'order_id': 'A-1024', 'amount': 39000}, ...}],
-                'review_configs': [{'action_name': 'refund', 'allowed_decisions': ['approve', 'edit', 'reject', 'respond']}]})
+Interrupt(value={
+  'action_requests': [{'name': 'refund', 'args': {'order_id': 'A-1024', 'amount': 39000}}],
+  'review_configs': [{'action_name': 'refund',
+                      'allowed_decisions': ['approve', 'edit', 'reject', 'respond']}]})
 ```
 
 재개는 `Command(resume={"decisions": [...]})`로 한다. 기본 동작은 모델 한 번의 응답에 걸린 도구 호출을 한 번에 묶어 묻는 배치 모드다. 그래서 결정도 호출 순서대로 리스트로 준다. 도구 호출 하나마다 따로 물으려면 `interrupt_mode="per_call"`을 쓰는데, 이 옵션은 `langchain` 1.4.6 이상에서만 있다.
@@ -126,7 +132,8 @@ def lookup(state: RefundState):
     return {"amount": ORDERS[state["order_id"]]["amount"]}
 
 def approve(state: RefundState):
-    answer = interrupt({"question": "환불 승인", "order_id": state["order_id"], "amount": state["amount"]})
+    ask = {"question": "환불 승인", "order_id": state["order_id"], "amount": state["amount"]}
+    answer = interrupt(ask)
     return {"approved": bool(answer.get("approved"))}
 
 def execute(state: RefundState):
