@@ -32,9 +32,12 @@ image: "/assets/images/posts/2026-12-03-gemini-python-sdk-three-generations.png"
 `google-generativeai`를 설치하고 import하면 이 문장이 뜬다.
 
 ```text
-FutureWarning: All support for the `google.generativeai` package has ended.
-It will no longer be receiving updates or bug fixes.
-Please switch to the `google.genai` package as soon as possible.
+FutureWarning: All support for the
+`google.generativeai` package has ended.
+It will no longer be receiving updates
+or bug fixes.
+Please switch to the `google.genai`
+package as soon as possible.
 ```
 
 경고뿐이다. import도 되고, `GenerativeModel` 객체도 만들어진다. PyPI 기준 마지막 버전은 0.8.6이고, 그 파일이 올라온 시점은 2025년 12월 16일이다. 0.8.6의 파이썬 요구사항은 `>=3.9`라서 예전 도커 이미지에서도 그대로 설치된다.
@@ -49,11 +52,12 @@ Please switch to the `google.genai` package as soon as possible.
 # pip install google-generativeai 상태 (구 패키지)
 import google.generativeai as genai
 
-client = genai.Client()   # 새 문서 예제
+client = genai.Client()  # 새 문서 예제
 ```
 
 ```text
-AttributeError: module 'google.generativeai' has no attribute 'Client'
+AttributeError: module 'google.generativeai'
+has no attribute 'Client'
 ```
 
 반대 방향도 똑같이 터진다. 새 패키지를 설치하고 예전 코드를 붙이면 `AttributeError: module 'google.genai' has no attribute 'GenerativeModel'`이 난다. `configure`도 마찬가지로 없다. 두 패키지 모두 `genai`라는 이름으로 부르지만 서로 다른 모듈이라, 이름만 보고는 어느 쪽인지 알 수 없다.
@@ -61,18 +65,21 @@ AttributeError: module 'google.generativeai' has no attribute 'Client'
 옮기기 전에 저장소에서 섞인 import를 먼저 세는 게 빠르다.
 
 ```bash
-grep -rn "google.generativeai\|from google import genai\|import google.genai" --include="*.py" .
+grep -rln "google.generativeai" --include="*.py" .
+grep -rln "from google import genai" --include="*.py" .
 ```
 
-이 명령으로 두 줄이 한 파일에서 같이 나오면 그 파일은 이미 반쯤 옮겨진 상태다. 반쯤 옮긴 파일은 실행해도 안 되고, 지워도 다른 데가 깨진다. 파일 단위로 끝내는 편이 낫다.
+두 결과에 같은 파일이 있으면 그 파일은 이미 반쯤 옮겨진 상태다. 반쯤 옮긴 파일은 실행해도 안 되고, 지워도 다른 데가 깨진다. 파일 단위로 끝내는 편이 낫다.
 
 ## 키가 없을 때 죽는 자리가 달라졌다
 
 2세대·3세대 클라이언트는 생성 시점에 키를 요구한다. 환경변수를 안 넣고 `genai.Client()`만 실행하면 호출 전에 이미 죽는다.
 
 ```text
-ValueError: No API key was provided. Please pass a valid API key.
-Learn how to create an API key at https://aistudio.google.com/docs/api-key.
+ValueError: No API key was provided.
+Please pass a valid API key.
+Learn how to create an API key at
+https://aistudio.google.com/docs/api-key.
 ```
 
 1세대는 죽는 지점이 달랐다. `genai.GenerativeModel("...")`은 키 없이도 만들어지고, `generate_content`를 부를 때 `google.auth.exceptions.DefaultCredentialsError`가 난다. 즉 "api 키 오류"로 검색해서 나오는 스택트레이스가 두 종류인 이유는 세대 차이다.
@@ -82,7 +89,8 @@ Learn how to create an API key at https://aistudio.google.com/docs/api-key.
 ```python
 from google import genai
 
-client = genai.Client()   # import하는 순간 실행된다
+client = genai.Client()  # import하는 순간 실행된다
+
 
 def ask(prompt: str) -> str:
     return client.models.generate_content(
@@ -125,8 +133,10 @@ google.genai._interactions_errors.BadRequestError
 from google.genai import errors
 
 try:
-    interaction = client.interactions.create(model="gemini-4-hydrogen", input="안녕")
-except errors.APIError as e:      # interactions 오류는 여기로 안 온다
+    interaction = client.interactions.create(
+        model="gemini-4-hydrogen", input="안녕"
+    )
+except errors.APIError as e:  # 여기로 안 온다
     print(e.code)
 ```
 
@@ -135,16 +145,20 @@ except errors.APIError as e:      # interactions 오류는 여기로 안 온다
 ```python
 def http_status(e: Exception) -> int | None:
     """두 예외 계층에서 HTTP 상태 코드만 뽑는다."""
-    return getattr(e, "code", None) or getattr(e, "status_code", None)
+    code = getattr(e, "code", None)
+    return code or getattr(e, "status_code", None)
+
 
 try:
-    interaction = client.interactions.create(model="gemini-4-hydrogen", input="안녕")
+    interaction = client.interactions.create(
+        model="gemini-4-hydrogen", input="안녕"
+    )
 except Exception as e:
     status = http_status(e)
     if status == 429:
-        ...   # 재시도 또는 대기
+        ...  # 재시도 또는 대기
     elif status == 400:
-        ...   # 요청 본문 오류
+        ...  # 요청 본문 오류
     else:
         raise
 ```
@@ -201,7 +215,9 @@ client = genai.Client(
 model = genai.GenerativeModel(
     "gemini-4-hydrogen",
     system_instruction="한국어로 짧게 답한다.",
-    generation_config=genai.GenerationConfig(temperature=0.3, max_output_tokens=800),
+    generation_config=genai.GenerationConfig(
+        temperature=0.3, max_output_tokens=800
+    ),
 )
 response = model.generate_content("환불 규정 요약해줘")
 
@@ -232,10 +248,12 @@ JSON 응답을 강제하던 코드는 설정 이름이 바뀐다. 2세대는 `co
 ```python
 from pydantic import BaseModel
 
+
 class Receipt(BaseModel):
     vendor: str
     total: int
     items: list[str]
+
 
 # 2세대
 response = client.models.generate_content(
