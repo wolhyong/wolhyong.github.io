@@ -100,8 +100,8 @@ def ask(prompt: str) -> str:
 
 | 호출 | 예외 클래스 |
 | --- | --- |
-| `client.models` | `ClientError` |
-| `client.interactions` | `BadRequestError` |
+| `models` | `ClientError` |
+| `interactions` | `BadRequestError` |
 
 `models` 쪽은 4xx가 `ClientError`, 5xx가 `ServerError`로 갈리고, `interactions` 쪽은 4xx가 `BadRequestError`, 429가 `RateLimitError`다. 읽는 속성도 다르다. `models` 예외는 `.code`에 400, `.status`에 `INVALID_ARGUMENT`가 들어 있고, `interactions` 예외는 `.status_code`에 400, `.body`에 응답 원문이 들어 있다. 뒤쪽 예외에는 `.code`도 `.status`도 없다.
 
