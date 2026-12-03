@@ -21,9 +21,9 @@ image: "/assets/images/posts/2026-12-03-gemini-python-sdk-three-generations.png"
 
 | 세대 | 호출 | 지금 상태 |
 | --- | --- | --- |
-| 1세대 | `GenerativeModel` | 지원 종료 2025-11-30 |
-| 2세대 | `client.models` | 계속 지원, 문서상 레거시 |
-| 3세대 | `client.interactions` | 신규 코드 표준 |
+| 1세대 | `GenerativeModel` | 지원 종료 |
+| 2세대 | `client.models` | 레거시 |
+| 3세대 | `client.interactions` | 신규 표준 |
 
 패키지는 1세대만 `google-generativeai`이고, 2·3세대는 `google-genai`다. 설치 뒤 1세대는 `import google.generativeai as genai`, 2·3세대는 `from google import genai`로 부른다. 2세대와 3세대는 같은 패키지 안에 있다. 그래서 `pip show google-genai`로는 구분이 안 되고, 코드가 어느 객체를 부르는지 봐야 한다. 2세대는 `response.text`를 돌려주고, 3세대는 `interaction.output_text`를 돌려준다. 응답 구조도 다르다. 2세대는 `candidates[0].content.parts`를 감싼 객체이고, 3세대는 실행 단계가 시간순으로 쌓인 `steps` 타임라인이다.
 
@@ -98,10 +98,12 @@ def ask(prompt: str) -> str:
 
 여기가 이번에 가장 의외였던 부분이다. 같은 패키지, 같은 클라이언트인데 호출에 따라 예외 계층이 다르다.
 
-| 호출 | 예외 클래스 | 읽는 속성 |
-| --- | --- | --- |
-| `client.models` | `ClientError` · `ServerError` | `.code` · `.status` |
-| `client.interactions` | `BadRequestError` · `RateLimitError` | `.status_code` · `.body` |
+| 호출 | 예외 클래스 |
+| --- | --- |
+| `client.models` | `ClientError` |
+| `client.interactions` | `BadRequestError` |
+
+`models` 쪽은 4xx가 `ClientError`, 5xx가 `ServerError`로 갈리고, `interactions` 쪽은 4xx가 `BadRequestError`, 429가 `RateLimitError`다. 읽는 속성도 다르다. `models` 예외는 `.code`에 400, `.status`에 `INVALID_ARGUMENT`가 들어 있고, `interactions` 예외는 `.status_code`에 400, `.body`에 응답 원문이 들어 있다. 뒤쪽 예외에는 `.code`도 `.status`도 없다.
 
 모듈까지 붙이면 이렇게 갈린다.
 
