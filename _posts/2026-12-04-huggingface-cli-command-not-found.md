@@ -19,18 +19,20 @@ image: "/assets/images/posts/2026-12-04-hf-cli-three-generations.png"
 
 ## 지금 쓰는 명령은 hf 하나다
 
-옛 명령과 지금 명령을 나란히 두면 이렇다.
+옛 `huggingface-cli <하위 명령>`을 지금 명령으로 옮기면 이렇다.
 
-| 옛 명령 | 지금 | 달라진 것 |
-| --- | --- | --- |
-| `huggingface-cli login` | `hf auth login` | 브라우저 승인 |
-| `huggingface-cli whoami` | `hf auth whoami` | 그대로 |
-| `huggingface-cli download` | `hf download` | 그대로 |
-| `huggingface-cli upload` | `hf upload` | 그대로 |
-| `huggingface-cli repo create` | `hf repos create` | 복수형 |
-| `huggingface-cli scan-cache` | `hf cache list` | 이름 변경 |
-| `huggingface-cli delete-cache` | `hf cache rm` | 이름 변경 |
-| `huggingface-cli env` | `hf env` | 그대로 |
+| 옛 하위 명령 | 지금 명령 |
+| --- | --- |
+| `login` | `hf auth login` |
+| `whoami` | `hf auth whoami` |
+| `download` | `hf download` |
+| `upload` | `hf upload` |
+| `repo create` | `hf repos create` |
+| `scan-cache` | `hf cache list` |
+| `delete-cache` | `hf cache rm` |
+| `env` | `hf env` |
+
+이름만 바뀐 게 아니라 절차가 바뀐 것도 있다. `login`은 토큰을 붙여넣는 방식에서 브라우저 승인으로 넘어갔고, `repo`는 `repos`가 됐다. `scan-cache`와 `delete-cache`는 `cache list`·`cache rm`으로 이름이 바뀌었다.
 
 `upload-large-folder`는 옮겨가지 않고 없어졌다. `hf upload-large-folder`를 치면 이렇게 나온다.
 
@@ -38,7 +40,7 @@ image: "/assets/images/posts/2026-12-04-hf-cli-three-generations.png"
 Error: No such command 'upload-large-folder'.
 ```
 
-큰 폴더는 이제 `hf upload`가 처리한다. 캐시 쪽은 이름이 더 많이 바뀌었다. `scan-cache`는 `hf cache list`, `delete-cache`는 `hf cache rm`이고, 중간에 멈춘 다운로드를 치우는 `hf cache prune`과 체크섬을 확인하는 `hf cache verify`가 새로 붙었다.
+큰 폴더는 이제 `hf upload`가 처리한다. 캐시 쪽은 이름이 더 많이 바뀌었다. 중간에 멈춘 다운로드를 치우는 `hf cache prune`과 체크섬을 확인하는 `hf cache verify`가 새로 붙었다.
 
 플래그도 일부 사라졌다. 2023~2024년 글에 자주 보이는 `--local-dir-use-symlinks`는 이제 없는 옵션이다.
 
