@@ -60,7 +60,7 @@ Did you mean: --local-dir?
 | 1.0.0 | 2025-10-27 | `hf`만 |
 | 2.5.0 | 2026-11-26 | `hf`만 |
 
-0.34.0의 파일에는 두 줄이 같이 있다.
+0.34.0의 파일에는 `hf`와 `huggingface-cli`가 같이 있다.
 
 ```text
 hf = huggingface_hub.cli.hf:main
