@@ -222,7 +222,7 @@ https://huggingface.co/api/models/...:
 offline mode is enabled.
 ```
 
-`HF_HUB_OFFLINE=1`이 켜져 있거나, 사내망에서 huggingface.co가 막혔을 때 이렇게 나온다. 캐시에 없는 파일만 실패하고 이미 받아 둔 파일은 그대로 열린다.
+`HF_HUB_OFFLINE=1`이 켜져 있을 때 나오는 문구다. 망이 막힌 경우에는 같은 `Local entry not found` 뒤에 `[Errno 111] Connection refused`처럼 연결 오류가 붙는다. 어느 쪽이든 캐시에 없는 파일만 실패하고 이미 받아 둔 파일은 그대로 열린다.
 
 ## 1.0.x에 고정한 프로젝트에서 hf가 죽는 조합
 
