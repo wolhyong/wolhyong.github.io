@@ -36,25 +36,35 @@ This is mcp 2.x, where FastMCP was renamed to MCPServer ...
 
 ![클라이언트 문구, 실제 원인, 확인할 곳을 잇는 세 갈래](/assets/images/posts/2026-12-05-mcp-symptom-map.png)
 
-| 클라이언트에 보이는 문구 | 서버에서 실제로 일어난 일 | 먼저 볼 곳 |
-| --- | --- | --- |
-| `MCP error -32000: Connection closed` | import·설정 단계에서 프로세스 종료 | 서버 stderr, `claude mcp get <이름>` |
-| `Server disconnected` (Desktop) | 위와 같음, 전달 문구만 다름 | `~/Library/Logs/Claude/mcp*.log` |
-| `✘ Failed to connect` | 실행 명령·경로·인증 문제 | `claude mcp list`, `/mcp` 패널 |
-| 도구 0개로 연결됨 | 서버는 살았는데 tools 등록 전에 응답 | `tools/list` 응답 직접 확인 |
+증상별로 갈라 보면 이렇다.
+
+- `Connection closed`(`-32000`), `Server disconnected` — 서버가 import나 설정 단계에서 죽었다. 서버 stderr와 Desktop 로그부터 본다.
+- `Failed to connect` — 실행 명령, 경로, 인증 중 하나가 틀렸다. `claude mcp list`와 `claude mcp get`이 사유를 붙여 준다.
+- 도구 0개로 연결됨 — 서버는 살았는데 tools 등록 전에 응답했다. `tools/list`를 직접 때려 본다.
 
 ## mcp 2.0이 지운 이름
 
 `mcp` 2.0.0은 2026년 7월 28일에 나왔다. 마이그레이션 문서는 v1 임포트 경로를 폐기 예고가 아니라 삭제했다고 적는다. 별칭은 남기지 않았다. 그래서 1.x로 만든 서버는 새 환경에서 첫 줄부터 죽는다.
 
-| v1에서 쓰던 것 | 지금 |
+임포트 한 줄이 이렇게 바뀐다.
+
+```python
+# v1
+from mcp.server.fastmcp import FastMCP
+mcp = FastMCP("demo")
+
+# v2
+from mcp.server import MCPServer
+mcp = MCPServer("demo")
+```
+
+이름이 짧게 바뀐 것들은 표로 두는 편이 낫다.
+
+| v1 | v2 |
 | --- | --- |
-| `from mcp.server.fastmcp import FastMCP` | `from mcp.server import MCPServer` |
-| `FastMCP("demo")` | `MCPServer("demo")` |
 | `McpError` | `MCPError` |
-| `Tool.inputSchema` | `Tool.input_schema` |
-| `FastMCP("x", port=9000)` | `TypeError` (전송 옵션은 `run()`) |
-| `streamablehttp_client` | `streamable_http_client` |
+| `inputSchema` | `input_schema` |
+| `port=` | `run()` 인자 |
 
 이름만 바뀐 게 아니라 응답 모델의 필드도 camelCase에서 snake_case로 바뀌었다. 내가 쓴 클라이언트 코드에서 `init.serverInfo`를 읽다가 실제로 이 오류가 났다.
 
@@ -98,11 +108,9 @@ from 'mcp.shared.exceptions'. Did you mean: 'MCPError'?
 
 다만 이 핀은 서버가 스스로 고쳐지기 전까지만 필요하다. 공식 서버 세 개의 배포 메타데이터를 확인해 보니, 2026년 11월 27일 배포분부터 `mcp<3,>=2.3`을 요구한다. 최신판을 쓰면 SDK가 알아서 2.x로 맞춰지므로, `@2026.7.10` 같은 버전 고정만 풀어도 같은 문제가 사라진다.
 
-| 지금 설정 | 할 일 |
-| --- | --- |
-| `uvx mcp-server-fetch` (핀 없음) | 최신판이 2.x를 요구하므로 그대로 둔다 |
-| `uvx mcp-server-fetch@2026.7.10` | 핀을 풀거나 `--with "mcp<2"` 추가 |
-| v1 코드로 만든 사내 서버 | `--with "mcp<2"`로 임시 고정 후 코드 이전 |
+- 핀 없이 부르는 `uvx mcp-server-fetch` — 최신판이 이미 2.x를 요구한다. 그대로 둔다.
+- `@2026.7.10`처럼 버전을 고정한 설정 — 핀을 풀거나 `--with "mcp<2"`를 추가한다.
+- v1 코드로 만든 사내 서버 — 고칠 시간이 없으면 `--with "mcp<2"`로 임시 고정하고, 이후에 코드를 옮긴다.
 
 ## 내 서버를 만드는 경우: 바뀐 20줄
 
