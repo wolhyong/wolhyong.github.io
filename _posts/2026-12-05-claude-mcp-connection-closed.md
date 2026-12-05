@@ -2,7 +2,7 @@
 layout: post
 title: "claude mcp 연결 실패 — Connection closed와 McpError를 가르는 순서"
 description: "MCP 서버가 붙지 않으면 클라이언트는 Connection closed 하나만 보여줍니다. mcp 2.0이 지운 FastMCP와 McpError, uvx 설정에 mcp<2를 거는 법, 의존성에서 먼저 막히는 경우를 mcp 2.3.0과 1.30.0에서 직접 실행해 갈랐습니다."
-date: 2026-12-05 10:05:00 +0900
+date: 2026-12-05 09:35:00 +0900
 category: claude-api
 tags: [mcp, claude-code, python, sdk, troubleshooting]
 level: intermediate
