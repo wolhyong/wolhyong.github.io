@@ -2,7 +2,7 @@
 layout: post
 title: "error: externally-managed-environment — pip이 거부하는 조건과 환경별로 다른 답"
 description: "우분투 24.04, Homebrew, uv로 설치한 파이썬에서 pip install이 막히는 건 표준 라이브러리 폴더의 EXTERNALLY-MANAGED 파일 때문입니다. 그 파일의 Error 값이 안내문을 바꾸는 것과, --user는 막히고 --target·--prefix는 통과하는 조건을 pip 24.3.1에서 직접 확인했습니다."
-date: 2026-12-07 09:40:00 +0900
+date: 2026-12-07 09:20:00 +0900
 category: python
 tags: [pip, pep668, venv, ubuntu, python]
 level: intermediate
@@ -13,7 +13,7 @@ image: "/assets/images/posts/2026-12-07-externally-managed-env-marker.png"
 
 아래 출력은 2026년 12월 7일 `uv python install 3.12`로 설치한 CPython 3.12.11과 거기 딸린 pip 24.3.1에서 직접 돌린 것이다. 마커 파일 내용을 바꿔 가며 같은 명령의 출력이 어떻게 달라지는지도 확인했고, 마커를 원래대로 되돌린 뒤 다시 측정했다.
 
-## 안내문 둘째 줄은 pip이 쓴 문장이 아니다
+## 안내문에서 마커가 정하는 줄은 ╰─> 뒤 문장 하나
 
 uv로 파이썬을 설치하면 표준 라이브러리 폴더에 파일 하나가 같이 들어온다.
 
@@ -25,6 +25,8 @@ $ cat .../lib/python3.12/EXTERNALLY-MANAGED
 [externally-managed]
 Error=This Python installation is managed by uv and should not be modified.
 ```
+
+이 파일의 이름과 형식, pip이 따라야 하는 검사 규칙은 packaging.python.org의 [Externally Managed Environments 명세](https://packaging.python.org/en/latest/specifications/externally-managed-environments/)에 있다. 원 제안은 [PEP 668](https://peps.python.org/pep-0668/)이다.
 
 이 파이썬으로 `requests`를 설치하면 이렇게 끝난다.
 
@@ -62,13 +64,13 @@ hint: See PEP 668 for the detailed specification.
     See /usr/share/doc/python3.12/README.venv for more information.
 ```
 
-우분투와 Homebrew에서 안내문이 다른 이유가 여기 있다. Homebrew는 formula가 `EXTERNALLY-MANAGED`를 직접 쓰면서 "try brew install xyz"로 시작하는 문장을 넣는다. 검색해서 나온 캡처가 서로 다른 건 대개 pip 버전이 달라서가 아니라, 각 배포판이 마커에 적어 둔 문장이 달라서다. `note:`와 `hint:` 두 줄만 pip이 고정으로 붙인다.
+우분투와 Homebrew에서 안내문이 다른 이유가 여기 있다. Homebrew는 formula가 `EXTERNALLY-MANAGED`를 직접 쓰면서 "try brew install xyz"로 시작하는 문장을 넣는다. 검색해서 나온 캡처가 서로 다른 건 대개 pip 버전이 달라서가 아니라, 각 배포판이 마커에 적어 둔 문장이 달라서다. `error:` 첫 줄과 `× This environment is externally managed` 줄, `note:`·`hint:`는 어느 마커를 만나든 pip이 그대로 붙이는 문장이다. 마커가 정하는 것은 `╰─>` 뒤 문장 하나다.
 
-![안내문의 둘째 줄은 마커 파일의 Error 값이 정한다](/assets/images/posts/2026-12-07-externally-managed-env-marker.png)
+![마커가 정하는 것은 ╰─> 뒤 문장 하나 — × 줄과 note:·hint:는 pip이 고정으로 붙인다](/assets/images/posts/2026-12-07-externally-managed-env-marker.png)
 
 ## 막히는 명령, 통과하는 명령
 
-pip은 설치를 시작하기 전에 두 가지를 본다. 지금 가상환경 안에서 도는지(`sys.prefix`와 `sys.base_prefix`가 같은지), 그리고 표준 라이브러리 폴더에 마커가 있는지다. 둘 다 해당하면 멈춘다. pip 24.3.1의 install 명령에는 예외가 하나 더 적혀 있다.
+pip은 설치를 시작하기 전에 두 가지를 본다. 지금 가상환경 안에서 도는지(`sys.prefix`와 `sys.base_prefix`가 같은지), 그리고 표준 라이브러리 폴더에 마커가 있는지다. 가상환경 안이면 마커가 있어도 검사를 건너뛰고, 가상환경 밖이면서 마커가 있으면 멈춘다. pip 24.3.1의 install 명령에는 예외가 하나 더 적혀 있다.
 
 ```text
 # Specifying --root, --target, or --prefix disables the check, since there's no
