@@ -9,9 +9,14 @@ level: intermediate
 image: "/assets/images/posts/2026-12-06-numpy2-abi-warning.png"
 ---
 
-`A module that was compiled using NumPy 1.x cannot be run in NumPy 2.5.5 as it may crash.`
+numpy를 2로 올린 다음 cv2나 pandas를 import하면 아래 문장이 stderr에 먼저 찍히고, 그 아래에 다른 에러가 이어진다.
 
-numpy를 2로 올린 다음 cv2나 pandas를 import하면 이 문장이 stderr에 먼저 찍히고, 그 아래에 다른 에러가 이어진다. 문장대로 읽으면 numpy가 문제인 것 같지만, 실제로는 그 모듈이 numpy 1.x의 C API로 빌드된 것이 문제다. numpy 쪽에는 잘못이 없고, 모듈이 numpy 2로 다시 빌드된 wheel을 내놓았는지가 갈림길이다.
+```text
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.5.5 as it may crash.
+```
+
+문장대로 읽으면 numpy가 문제인 것 같지만, 실제로는 그 모듈이 numpy 1.x의 C API로 빌드된 것이 문제다. numpy 쪽에는 잘못이 없고, 모듈이 numpy 2로 다시 빌드된 wheel을 내놓았는지가 갈림길이다.
 
 2024년 상반기에 이 에러를 다룬 글은 대부분 `pip install "numpy<2"`로 끝난다. 지금 그 명령은 두 군데서 막힌다. 파이썬 3.13 이상에는 numpy 1.26.4 wheel이 없고, pandas 3.1부터는 numpy 2.0.2 이상을 요구한다. 아래 수치는 2026년 12월 6일 파이썬 3.12.16·3.11.13·3.13.5에 각각 새 가상환경을 만들어 직접 돌린 출력이다.
 
