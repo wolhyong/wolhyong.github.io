@@ -62,7 +62,7 @@ hint: See PEP 668 for the detailed specification.
     See /usr/share/doc/python3.12/README.venv for more information.
 ```
 
-우분투와 Homebrew에서 안내문이 다른 이유가 여기 있다. Homebrew는 formula가 `EXTERNALLY-MANAGED`를 직접 쓰면서 "try brew install xyz"로 시작하는 문장을 넣는다. 검색해서 나온 캡처가 서로 다른 건 pip 버전이 달라서가 아니라, 각 배포판이 마커에 적어 둔 문장이 달라서다. `note:`와 `hint:` 두 줄만 pip이 고정으로 붙인다.
+우분투와 Homebrew에서 안내문이 다른 이유가 여기 있다. Homebrew는 formula가 `EXTERNALLY-MANAGED`를 직접 쓰면서 "try brew install xyz"로 시작하는 문장을 넣는다. 검색해서 나온 캡처가 서로 다른 건 대개 pip 버전이 달라서가 아니라, 각 배포판이 마커에 적어 둔 문장이 달라서다. `note:`와 `hint:` 두 줄만 pip이 고정으로 붙인다.
 
 ![안내문의 둘째 줄은 마커 파일의 Error 값이 정한다](/assets/images/posts/2026-12-07-externally-managed-env-marker.png)
 
@@ -143,7 +143,7 @@ Consider creating a virtual environment with `uv venv`.
 error: No virtual environment found; run `uv venv` to create an environment, or pass `--system` to install into a non-virtual environment
 ```
 
-uv가 관리하는 파이썬은 uv가 업데이트하고 교체하는 대상이라, 그 안에 패키지를 섞으면 다음 업데이트에서 사라진다. uv를 쓰고 있다면 `uv venv .venv` 뒤에 `uv pip install`이나 `uv add`로 넣는 쪽이 맞다.
+uv가 관리하는 파이썬은 uv가 설치와 교체를 맡는 폴더다. 그 안에 pip으로 넣은 패키지는 uv의 관리 밖에 있으니, 버전을 올리거나 다시 설치할 때 함께 챙겨지지 않는다. uv를 쓰고 있다면 `uv venv .venv` 뒤에 `uv pip install`이나 `uv add`로 넣는 쪽이 맞다.
 
 ## 무엇을 설치하느냐로 갈리는 세 갈래
 
