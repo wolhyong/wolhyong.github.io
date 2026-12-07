@@ -58,26 +58,36 @@ core에 있는 것은 추가 설치 없이 바로 되고, provider 패키지는 
 
 ## 두 줄로 끝나지 않는 경우
 
-0.3으로 돌아가는 프로젝트에서 `pip install langchain-classic`을 치면 pip이 성공했다고 말하고 지나간다. 실제 출력이다.
+0.3으로 돌아가는 프로젝트에서 `pip install langchain-classic`을 치면 pip이 성공했다고 말하고 지나간다. 실제 출력에서 요점만 옮겼고, 생략한 줄은 `...`로 표시했다.
 
 ```text
 $ pip install "langchain==0.3.27" "langchain-community==0.3.27"
 $ pip install langchain-classic
+...
+Installing collected packages: langchain-protocol, httpcore, httpx,
+langchain-core, langchain-text-splitters, langchain-classic
   Attempting uninstall: langchain-core
     Found existing installation: langchain-core 0.3.86
     Uninstalling langchain-core-0.3.86:
       Successfully uninstalled langchain-core-0.3.86
+  Attempting uninstall: langchain-text-splitters
+    Found existing installation: langchain-text-splitters 0.3.11
+    Uninstalling langchain-text-splitters-0.3.11:
+      Successfully uninstalled langchain-text-splitters-0.3.11
 ERROR: pip's dependency resolver does not currently take into account all
 the packages that are installed. This behaviour is the source of the
 following dependency conflicts.
-langchain 0.3.27 requires langchain-core<1.0.0,>=0.3.72, but you have
-langchain-core 1.9.2 which is incompatible.
 langchain-community 0.3.27 requires langchain-core<1.0.0,>=0.3.66, but you
 have langchain-core 1.9.2 which is incompatible.
-Successfully installed langchain-classic-1.1.0 langchain-core-1.9.2 ...
+langchain 0.3.27 requires langchain-core<1.0.0,>=0.3.72, but you have
+langchain-core 1.9.2 which is incompatible.
+langchain 0.3.27 requires langchain-text-splitters<1.0.0,>=0.3.9, but you
+have langchain-text-splitters 1.2.0 which is incompatible.
+Successfully installed httpcore-1.0.9 httpx-0.29.0 langchain-classic-1.1.0
+langchain-core-1.9.2 langchain-protocol-0.0.22 langchain-text-splitters-1.2.0
 ```
 
-종료 코드는 0이다. `ERROR`라는 단어가 보이지만 설치는 끝났다고 나오고, CI도 이 줄을 넘긴다. 그리고 다음 import에서 다른 오류를 만난다.
+종료 코드는 0이다. `ERROR`라는 단어가 보이지만 설치는 끝났다고 나오고, CI도 이 줄을 넘긴다. 같이 갈아 끼워지는 것은 core만이 아니다. `langchain-text-splitters`도 0.3.11에서 1.2.0으로 올라간다. 그리고 다음 import에서 다른 오류를 만난다.
 
 ```text
 $ python -c "from langchain.chains import LLMChain"
@@ -118,7 +128,7 @@ classic은 core 1.4.7 이상을 요구하고, 0.3은 core 1.0 미만을 요구�
 $ pip install "langchain<1.0" "langchain-core<1.0" "langchain-text-splitters<1.0"
 ```
 
-이 조합은 0.3.30까지 올라가고, 그 환경에서 `LLMChain`, `create_retrieval_chain`, `PromptTemplate` 세 임포트가 모두 그대로 동작하는 것을 확인했다. 대신 이 환경에는 classic이 들어가지 않는다. 두 세대를 한 환경에 밀어 넣으려는 시도가 바로 위에서 본 사고다. 환경을 나누는 기본기는 [pip이 거부하는 조건과 환경별로 다른 답](/2026/12/07/externally-managed-environment/)에 정리해 두었다.
+이 조합은 0.3.30까지 올라가고, 그 환경에서 `LLMChain`, `create_retrieval_chain`, `PromptTemplate` 세 임포트가 모두 그대로 동작하는 것을 확인했다. 대신 여기에 classic을 같이 넣으면 이번에는 반대쪽이 무너진다. 같은 환경에서 `pip install langchain-classic`을 따로 치면 classic 1.1.0은 종료 코드 0으로 설치되는데, 그 과정에서 core가 1.9.2로 다시 올라가고, 방금 0.3.30으로 맞춰 둔 langchain 패키지가 호환되지 않는 상태로 남는다. classic을 포기하거나 환경을 나누는 길밖에 없다. 두 세대를 한 환경에 밀어 넣으려는 시도가 바로 위에서 본 사고다. 환경을 나누는 기본기는 [pip이 거부하는 조건과 환경별로 다른 답](/2026/12/07/externally-managed-environment/)에 정리해 두었다.
 
 ## classic으로 옮긴 코드가 실제로 도는지
 
