@@ -1071,6 +1071,14 @@ table { border-collapse: collapse; width: 100%; }
 .post-content td { color: var(--text2); }
 .post-content tr:last-child td { border-bottom: none; }
 
+/* 표 안 인라인 코드는 열 폭 안에서 줄바꿈한다(긴 임포트 경로가 표를 밀어내지 않도록).
+   anywhere는 최소 폭 계산에도 반영되고, break-word는 anywhere 미지원 브라우저용 대비 */
+.post-content th code,
+.post-content td code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* Images in post */
 .post-content img {
   border-radius: var(--radius);
