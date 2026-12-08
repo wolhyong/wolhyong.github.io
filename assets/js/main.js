@@ -262,6 +262,33 @@
   });
 
   /* ==========================
+     Table Scroll Hint
+     가로로 넘치는 표에만 "좌우로 밀어서 보기" 안내를 붙인다
+     (안내 문구는 CSS에서 768px 이하에서만 보인다)
+     ========================== */
+  if (postContent) {
+    var updateTableHints = function () {
+      postContent.querySelectorAll('table').forEach(function (table) {
+        var overflows = table.scrollWidth > table.clientWidth + 2;
+        var hint = table.previousElementSibling;
+
+        if (!hint || !hint.classList || !hint.classList.contains('table-hint')) {
+          if (!overflows) return;
+          hint = document.createElement('p');
+          hint.className = 'table-hint';
+          hint.textContent = '← 좌우로 밀어서 표 전체 보기 →';
+          table.parentNode.insertBefore(hint, table);
+        }
+        hint.style.display = overflows ? '' : 'none';
+      });
+    };
+
+    updateTableHints();
+    window.addEventListener('load', updateTableHints);
+    window.addEventListener('resize', updateTableHints, { passive: true });
+  }
+
+  /* ==========================
      Blog Tag Filter
      — data-tags 속성이 있는 .post-card-wrapper 대상으로 수정
      ========================== */
