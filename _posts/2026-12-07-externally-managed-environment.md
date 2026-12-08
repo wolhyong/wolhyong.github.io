@@ -126,7 +126,7 @@ $ PYTHONPATH=~/pylibs python3 report.py
 - python:3.12 공식 Docker 이미지 — 소스 빌드로 `/usr/local`에 설치
 - 소스에서 직접 빌드·pyenv 빌드 — 명세상 선택 사항
 
-이 표가 실제로 갈리는 지점은 컨테이너다. `ubuntu:24.04` 위에서 `apt install python3-pip` 후 `pip install`을 하면 막히고, `python:3.12-slim` 위에서는 같은 명령이 그대로 된다. 두 이미지의 차이는 파이썬을 어디서 가져왔느냐뿐이다. 공식 이미지는 소스에서 `--with-ensurepip`로 빌드해 `/usr/local`에 넣기 때문에 마커가 없다. Dockerfile을 고치지 않고 이미지만 바꿔서 해결되는 경우가 여기 해당한다.
+여기서 갈리는 지점은 컨테이너다. `ubuntu:24.04` 위에서 `apt install python3-pip` 후 `pip install`을 하면 막히고, `python:3.12-slim` 위에서는 같은 명령이 그대로 된다. 두 이미지의 차이는 파이썬을 어디서 가져왔느냐뿐이다. 공식 이미지는 소스에서 `--with-ensurepip`로 빌드해 `/usr/local`에 넣기 때문에 마커가 없다. Dockerfile을 고치지 않고 이미지만 바꿔서 해결되는 경우가 여기 해당한다.
 
 ## uv로 설치한 파이썬에서 막힐 때
 

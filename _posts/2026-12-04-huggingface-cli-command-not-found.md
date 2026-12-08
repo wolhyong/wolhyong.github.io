@@ -66,7 +66,7 @@ huggingface-cli =
   huggingface_hub.commands.huggingface_cli:main
 ```
 
-1.0.0의 파일에서 `huggingface-cli` 줄이 빠지고 `hf`와 `tiny-agents`만 남는다. 같은 파일을 비교하면 제거 시점이 버전 표와 정확히 맞는다.
+1.0.0의 파일에서 `huggingface-cli` 줄이 빠지고 `hf`와 `tiny-agents`만 남는다. 같은 파일을 비교하면 제거 시점이 버전 목록과 정확히 맞는다.
 
 0.36.0에서는 아직 돌아간다. 대신 실행할 때마다 노란 경고가 붙는다.
 
