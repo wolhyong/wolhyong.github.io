@@ -113,15 +113,18 @@ $ PYTHONPATH=~/pylibs python3 report.py
 
 배포판이 자기 패키지와 충돌하지 않도록 붙이는 표시라, 같은 버전의 파이썬이라도 어디서 왔느냐에 따라 갈린다.
 
-| 어디서 온 파이썬 | 마커 | 위치·근거 |
-| --- | --- | --- |
-| 우분투 24.04 (3.12) | 있음 | `/usr/lib/python3.12/EXTERNALLY-MANAGED` |
-| 데비안 12 (3.11)·13 (3.13) | 있음 | stdlib 폴더, `libpython3.x-stdlib` 패키지 소유 |
-| 우분투 22.04 (3.10) | 없음 | 예전 배포판은 붙이지 않음 |
-| Homebrew (macOS) | 있음 | python formula가 직접 작성 |
-| uv로 설치한 파이썬 | 있음 | `Error=This Python installation is managed by uv …` |
-| python:3.12 공식 Docker 이미지 | 없음 | 소스 빌드로 `/usr/local`에 설치 |
-| 소스에서 직접 빌드·pyenv 빌드 | 없음 | 명세상 선택 사항 |
+**마커가 붙는 파이썬**
+
+- 우분투 24.04 (3.12) — `/usr/lib/python3.12/EXTERNALLY-MANAGED`
+- 데비안 12 (3.11)·13 (3.13) — stdlib 폴더, `libpython3.x-stdlib` 패키지 소유
+- Homebrew (macOS) — python formula가 직접 작성
+- uv로 설치한 파이썬 — `Error=This Python installation is managed by uv …`
+
+**마커가 없는 파이썬**
+
+- 우분투 22.04 (3.10) — 예전 배포판은 붙이지 않음
+- python:3.12 공식 Docker 이미지 — 소스 빌드로 `/usr/local`에 설치
+- 소스에서 직접 빌드·pyenv 빌드 — 명세상 선택 사항
 
 이 표가 실제로 갈리는 지점은 컨테이너다. `ubuntu:24.04` 위에서 `apt install python3-pip` 후 `pip install`을 하면 막히고, `python:3.12-slim` 위에서는 같은 명령이 그대로 된다. 두 이미지의 차이는 파이썬을 어디서 가져왔느냐뿐이다. 공식 이미지는 소스에서 `--with-ensurepip`로 빌드해 `/usr/local`에 넣기 때문에 마커가 없다. Dockerfile을 고치지 않고 이미지만 바꿔서 해결되는 경우가 여기 해당한다.
 
@@ -149,11 +152,11 @@ uv가 관리하는 파이썬은 uv가 설치와 교체를 맡는 폴더다. 그 
 
 ## 무엇을 설치하느냐로 갈리는 세 갈래
 
-| 설치하려는 것 | 쓸 것 | 이유 |
-| --- | --- | --- |
-| 코드에서 import할 라이브러리 | 프로젝트 폴더의 venv | 프로젝트별 버전 고정, 지우면 원상복구 |
-| 터미널에서 실행할 도구 | pipx | 도구마다 전용 환경, 실행 파일만 PATH에 |
-| OS 기능과 함께 써야 하는 모듈 | `apt install python3-이름` | apt가 보안 업데이트까지 관리 |
+| 설치하려는 것 | 쓸 것과 이유 |
+| --- | --- |
+| 코드에서 import할 라이브러리 | 프로젝트 폴더의 venv — 프로젝트별 버전 고정, 지우면 원상복구 |
+| 터미널에서 실행할 도구 | pipx — 도구마다 전용 환경, 실행 파일만 PATH에 |
+| OS 기능과 함께 써야 하는 모듈 | `apt install python3-이름` — apt가 보안 업데이트까지 관리 |
 
 라이브러리는 venv가 기본이다.
 

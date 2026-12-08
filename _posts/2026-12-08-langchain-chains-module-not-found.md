@@ -40,15 +40,37 @@ ImportError: cannot import name 'ChatOpenAI' from 'langchain.chat_models'
 
 옮겨 간 곳은 세 갈래다. 세대와 무관하게 계속 쓰는 것이 `langchain-core`, 옛 체인과 에이전트가 `langchain-classic`, 모델별 연동이 provider 패키지다.
 
-| 예전 임포트 | 지금 | 패키지 |
-| --- | --- | --- |
-| `from langchain.chains import LLMChain`, `RetrievalQA`, `create_retrieval_chain` | `from langchain_classic.chains import ...` | langchain-classic |
-| `from langchain.agents import AgentExecutor` | `from langchain_classic.agents import AgentExecutor` | langchain-classic |
-| `from langchain.prompts import PromptTemplate` | `from langchain_core.prompts import ...` | langchain-core |
-| `from langchain.schema import HumanMessage` | `from langchain_core.messages import ...` | langchain-core |
-| `from langchain.text_splitter import RecursiveCharacterTextSplitter` | `from langchain_text_splitters import ...` | langchain-text-splitters |
-| `from langchain.chat_models import ChatOpenAI` | `from langchain_openai import ChatOpenAI` | langchain-openai |
-| `from langchain.vectorstores import FAISS` | `from langchain_community.vectorstores import FAISS` | langchain-community |
+**0.x에서 쓰던 줄**
+
+```python
+from langchain.chains import LLMChain, RetrievalQA, create_retrieval_chain
+from langchain.agents import AgentExecutor
+from langchain.prompts import PromptTemplate
+from langchain.schema import HumanMessage
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain.chat_models import ChatOpenAI
+from langchain.vectorstores import FAISS
+```
+
+**1.x에서 대신 쓰는 줄**
+
+```python
+from langchain_classic.chains import LLMChain, RetrievalQA, create_retrieval_chain
+from langchain_classic.agents import AgentExecutor
+from langchain_core.prompts import PromptTemplate
+from langchain_core.messages import HumanMessage
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_openai import ChatOpenAI
+from langchain_community.vectorstores import FAISS
+```
+
+같은 순서로 놓았으니 줄끼리 바로 맞춰 볼 수 있다. 받는 패키지로 묶으면 이렇다.
+
+- `langchain.chains`, `langchain.agents` → langchain-classic
+- `langchain.prompts`, `langchain.schema` → langchain-core
+- `langchain.text_splitter` → langchain-text-splitters
+- `langchain.chat_models` → langchain-openai
+- `langchain.vectorstores` → langchain-community
 
 1.0에서 무엇이 어디로 갔는지는 LangChain의 [v1 마이그레이션 문서](https://docs.langchain.com/oss/python/migrate/langchain-v1)에 표로 정리되어 있고, classic이 요구하는 버전은 [PyPI의 langchain-classic](https://pypi.org/project/langchain-classic/)에서 확인할 수 있다.
 
@@ -102,11 +124,9 @@ ModuleNotFoundError: No module named 'langchain_core.memory'
 
 세 패키지가 PyPI에 적어 둔 `langchain-core` 범위가 서로 겹치지 않는다.
 
-| 패키지 | 요구하는 core 범위 | 함께 오는 제약 |
-| --- | --- | --- |
-| langchain 0.3.30 | `>=0.3.85,<1.0.0` | text-splitters `>=0.3.9,<1.0.0` |
-| langchain 1.5.2 | `>=1.8.0,<2.0.0` | langgraph `>=1.2.12,<1.3.0` |
-| langchain-classic 1.1.0 | `>=1.4.7,<2.0.0` | text-splitters `>=1.1.2,<2.0.0` |
+- **langchain 0.3.30** — core `>=0.3.85,<1.0.0`, text-splitters `>=0.3.9,<1.0.0`를 함께 요구
+- **langchain 1.5.2** — core `>=1.8.0,<2.0.0`, langgraph `>=1.2.12,<1.3.0`를 함께 요구
+- **langchain-classic 1.1.0** — core `>=1.4.7,<2.0.0`, text-splitters `>=1.1.2,<2.0.0`를 함께 요구
 
 classic은 core 1.4.7 이상을 요구하고, 0.3은 core 1.0 미만을 요구한다. 한 환경에 둘이 같이 설 자리가 없다. pip은 명령에 적힌 것만 설치하고 다른 패키지를 대신 지우지는 않는다. 그래서 core를 올리고, 남은 0.3 패키지는 호환되지 않는 채로 둔다.
 
