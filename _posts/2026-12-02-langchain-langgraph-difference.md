@@ -26,11 +26,9 @@ No module named 'langchain.chains'
 
 `LLMChain`, `ConversationChain`, 검색기, 인덱싱 API, `hub`는 전부 `langchain-classic`으로 옮겨졌다. 예전 코드를 살리려면 패키지를 하나 더 설치하고 import 경로를 `langchain_classic.*`로 바꾼다. 에이전트만 새로 만든다면 이 패키지는 필요 없다.
 
-| 패키지 | 버전 | 용도 |
-| --- | --- | --- |
-| `langchain` | 1.5.2 | `create_agent`, 미들웨어 |
-| `langgraph` | 1.2.25 | `StateGraph`, 체크포인터 |
-| `langchain-classic` | 1.1.0 | 0.x 체인 이관(선택) |
+- `langchain` 1.5.2 — `create_agent`, 미들웨어
+- `langgraph` 1.2.25 — `StateGraph`, 체크포인터
+- `langchain-classic` 1.1.0 — 0.x 체인 이관(선택)
 
 파이썬 버전도 확인한다. 1.0 이관 문서에는 3.10 이상이라고 적혀 있지만, 지금 최신인 1.5.2의 PyPI 메타데이터는 `>=3.11`을 요구한다. 3.10 환경에서 1.5.2를 설치하면 해석 단계에서 거절된다. 도커 이미지를 예전 것으로 쓰고 있다면 여기서 먼저 걸린다.
 
@@ -165,15 +163,15 @@ print(run.value["result"])
 
 ## 코드가 실제로 갈리는 지점
 
-| 항목 | create_agent | StateGraph 직접 |
-| --- | --- | --- |
-| 승인 지점 | 도구 이름으로 지정 | 노드 안 `interrupt()` |
-| 상태 스키마 | `AgentState` 그대로 | 직접 정의 |
-| 흐름 제어 | 도구 호출 루프 | 노드·엣지 전부 |
-| 재개 후 재실행 | 도구 호출 단위 | interrupt가 있던 노드 전체 |
-| 스트리밍 노드 이름 | `model`, `tools` | 내가 붙인 이름 |
+같은 기능을 양쪽에서 어떻게 잡는지 항목별로 늘어놓으면 이렇다.
 
-표만 보면 StateGraph가 손해 같지만 그렇지 않다. 재개 단위가 도구 호출이냐 노드 전체냐는 사고 방식이 다르다. 미들웨어 쪽은 도구 하나만 다시 실행되고, 그래프 쪽은 노드를 통째로 다시 돈다. 노드가 짧으면 그래프 쪽이 오히려 예측하기 쉽다.
+- **승인 지점** — create_agent는 도구 이름으로 지정하고, StateGraph는 노드 안에서 `interrupt()`를 부른다.
+- **상태 스키마** — create_agent는 `AgentState`를 그대로 쓰고, StateGraph는 직접 정의한다.
+- **흐름 제어** — create_agent는 도구 호출 루프에 맡기고, StateGraph는 노드·엣지를 전부 잇는다.
+- **재개 후 재실행** — create_agent는 도구 호출 단위, StateGraph는 `interrupt()`가 있던 노드 전체를 다시 돈다.
+- **스트리밍 노드 이름** — create_agent는 `model`, `tools`이고, StateGraph는 내가 붙인 이름이다.
+
+이걸 모으면 StateGraph가 손해 같지만 그렇지 않다. 재개 단위가 도구 호출이냐 노드 전체냐는 사고 방식이 다르다. 미들웨어 쪽은 도구 하나만 다시 실행되고, 그래프 쪽은 노드를 통째로 다시 돈다. 노드가 짧으면 그래프 쪽이 오히려 예측하기 쉽다.
 
 두 방식 모두 `version="v2"`를 넘기면 `invoke`가 `GraphOutput`을 돌려주고, 멈춘 지점은 `run.interrupts`, 최종 상태는 `run.value`에서 읽는다. 이 인자를 빼면 예전처럼 `run["__interrupt__"]`에 들어 있다. 라이브러리를 올렸는데 중단값이 안 보이면 이 차이부터 확인한다.
 

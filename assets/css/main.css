@@ -942,6 +942,18 @@ table { border-collapse: collapse; width: 100%; }
   position: sticky;
   top: 80px;
   order: 2;
+  /* 목차가 뷰포트보다 길어도 아래 항목까지 닿을 수 있게 자체 스크롤을 둔다 */
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.post-toc::-webkit-scrollbar { width: 6px; }
+.post-toc::-webkit-scrollbar-track { background: transparent; }
+.post-toc::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
 }
 
 .toc-inner {
@@ -1054,11 +1066,39 @@ table { border-collapse: collapse; width: 100%; }
   border-radius: var(--radius);
 }
 
+/* 넘치는 표를 감싸는 가로 스크롤 래퍼 (main.js가 표마다 붙인다)
+   본문이 564px로 좁아지는 데스크톱에서도 셀을 눌러 찢는 대신 표만 옆으로 민다 */
+.post-content .table-scroll-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.post-content .table-scroll-wrap > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.post-content .table-scroll-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .post-content th,
 .post-content td {
   padding: 0.6rem 1rem;
   text-align: left;
   border-bottom: 1px solid var(--border);
+  min-width: 6.5em;       /* 한글 5~6자 + 여유. 셀이 104px 아래로 줄어들지 않게 */
+  word-break: keep-all;   /* 한국어 단어 중간 끊김 금지 */
+  overflow-wrap: normal;
 }
 
 .post-content th {
@@ -1071,49 +1111,27 @@ table { border-collapse: collapse; width: 100%; }
 .post-content td { color: var(--text2); }
 .post-content tr:last-child td { border-bottom: none; }
 
-/* 데스크톱: 표 폭이 넉넉하므로 표 안 인라인 코드는 열 폭 안에서 줄바꿈한다
-   (긴 임포트 경로가 3열 표를 화면 밖으로 밀어내지 않도록. 768px 이하는 아래 미디어 쿼리에서 대체) */
-@media (min-width: 769px) {
-  .post-content th code,
-  .post-content td code {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
+/* 표 안 인라인 코드는 한 줄로 둔다. 줄바꿈을 허용하면 셀 최소 폭이 1글자가 되어
+   열이 92px까지 눌리고 import 경로가 토막난다(모바일 21/21셀, 데스크톱 48편/164셀) */
+.post-content th code,
+.post-content td code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
-/* 모바일 표: 코드 토큰은 한 줄로 두고, 셀 최소 폭을 지킨 뒤 표가 가로로 스크롤되게 한다.
-   768px 이하에서 overflow-wrap: anywhere는 360px 화면에 셀을 4~6자 단위로 세로 분해시켰다(21/21셀). */
-@media (max-width: 768px) {
-  .post-content table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .post-content th,
-  .post-content td {
-    min-width: 6.5em;       /* 한글 5~6자 + 여유. 셀이 92px 아래로 줄어들지 않게 */
-    word-break: keep-all;   /* 한국어 단어 중간 끊김 금지 */
-    overflow-wrap: normal;
-  }
-
-  .post-content th code,
-  .post-content td code {
-    white-space: nowrap;    /* import 경로가 토막나지 않게 */
-    overflow-wrap: normal;
-    word-break: normal;
-  }
-
-  /* 가로로 넘치는 표임을 스크롤바로 알린다 */
-  .post-content table::-webkit-scrollbar { height: 6px; }
-  .post-content table::-webkit-scrollbar-track { background: transparent; }
-  .post-content table::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.28);
-    border-radius: 3px;
-  }
+/* 가로로 넘치는 표임을 스크롤바로 알린다 */
+.post-content table::-webkit-scrollbar,
+.post-content .table-scroll-wrap::-webkit-scrollbar { height: 6px; }
+.post-content table::-webkit-scrollbar-track,
+.post-content .table-scroll-wrap::-webkit-scrollbar-track { background: transparent; }
+.post-content table::-webkit-scrollbar-thumb,
+.post-content .table-scroll-wrap::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
 }
 
-/* 넘치는 표에만 main.js가 붙이는 스와이프 안내(모바일에서만 표시) */
+/* 넘치는 표에만 main.js가 붙이는 안내. 표가 실제로 넘칠 때만 display를 켠다 */
 .post-content .table-hint {
   display: none;
   margin: 1rem 0 -0.75rem;
@@ -1121,10 +1139,6 @@ table { border-collapse: collapse; width: 100%; }
   line-height: 1.5;
   color: var(--muted);
   text-align: right;
-}
-
-@media (max-width: 768px) {
-  .post-content .table-hint { display: block; }
 }
 
 /* Images in post */

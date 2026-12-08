@@ -85,13 +85,11 @@ fail cv2 ImportError numpy.core.multiarray failed to import
 
 원인이 모듈 쪽에 있으니, 그 모듈의 numpy 2용 wheel이 나왔는지부터 본다. 기준은 PyPI 메타데이터에서 `numpy<2` 상한이 사라진 릴리스다. numpy 2.0.0rc1이 ABI를 고정한 2024년 4월 전후로 상한이 하나씩 빠졌다.
 
-| 패키지 | numpy 2를 받는 첫 버전 | 출시 |
-| --- | --- | --- |
-| pandas | 2.2.2 | 2024-04-10 |
-| scipy | 1.13.0 | 2024-04-02 |
-| matplotlib | 3.8.4 | 2024-04-04 |
-| bottleneck | 1.4.0 | 2024-06-17 |
-| opencv-python | 4.10.0.84 | 2024-06-18 |
+- **pandas** — 2.2.2 (2024-04-10)
+- **scipy** — 1.13.0 (2024-04-02)
+- **matplotlib** — 3.8.4 (2024-04-04)
+- **bottleneck** — 1.4.0 (2024-06-17)
+- **opencv-python** — 4.10.0.84 (2024-06-18)
 
 출시일은 PyPI 업로드 시각이다. opencv 4.10.0.84는 numpy 2.5.5에서 import까지 확인했다. 같은 cv2라도 4.9.0.80은 위처럼 실패하고, 4.10.0.84는 `cv2.__version__`을 정상으로 돌려준다.
 

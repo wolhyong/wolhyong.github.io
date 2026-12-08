@@ -262,30 +262,48 @@
   });
 
   /* ==========================
-     Table Scroll Hint
-     가로로 넘치는 표에만 "좌우로 밀어서 보기" 안내를 붙인다
-     (안내 문구는 CSS에서 768px 이하에서만 보인다)
+     Table Scroll
+     표를 .table-scroll-wrap으로 감싸 넘칠 때만 가로로 밀리게 하고,
+     실제로 넘치는 표에만 "좌우로 밀어서 보기" 안내를 붙인다.
+     (본문이 좁아지는 데스크톱에서도 같은 규칙이 적용된다)
      ========================== */
   if (postContent) {
+    postContent.querySelectorAll('table').forEach(function (table) {
+      var parent = table.parentElement;
+      if (parent && parent.classList && parent.classList.contains('table-scroll-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-scroll-wrap';
+      wrap.setAttribute('tabindex', '0');
+      parent.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
     var updateTableHints = function () {
       postContent.querySelectorAll('table').forEach(function (table) {
-        var overflows = table.scrollWidth > table.clientWidth + 2;
-        var hint = table.previousElementSibling;
+        var scroller = table.parentElement && table.parentElement.classList &&
+          table.parentElement.classList.contains('table-scroll-wrap')
+          ? table.parentElement : table;
+        var overflows = scroller.scrollWidth > scroller.clientWidth + 2;
+        var hint = scroller.previousElementSibling;
 
         if (!hint || !hint.classList || !hint.classList.contains('table-hint')) {
           if (!overflows) return;
           hint = document.createElement('p');
           hint.className = 'table-hint';
           hint.textContent = '← 좌우로 밀어서 표 전체 보기 →';
-          table.parentNode.insertBefore(hint, table);
+          scroller.parentNode.insertBefore(hint, scroller);
         }
-        hint.style.display = overflows ? '' : 'none';
+        hint.style.display = overflows ? 'block' : 'none';
       });
     };
 
     updateTableHints();
     window.addEventListener('load', updateTableHints);
     window.addEventListener('resize', updateTableHints, { passive: true });
+    // 웹폰트가 바뀌면 셀 폭도 바뀌므로 로딩이 끝난 뒤 한 번 더 계산한다
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(updateTableHints);
+    }
   }
 
   /* ==========================
