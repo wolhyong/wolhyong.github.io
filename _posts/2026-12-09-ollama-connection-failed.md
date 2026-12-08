@@ -19,17 +19,19 @@ image: "/assets/images/posts/2026-12-09-ollama-four-branches.png"
 | --- | --- |
 | `ollama run` (리눅스, 서버 꺼짐) | `Error: could not connect to ollama server, run 'ollama serve' to start it` |
 | `ollama version` (서버 꺼짐) | `Warning: could not connect to a running Ollama instance` |
-| 파이썬 `ollama.list()` | `ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible.` |
+| 파이썬 `ollama.list()` | `ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. …` |
 | openai SDK | `openai.APIConnectionError: Connection error.` |
 | curl | `curl: (7) Failed to connect to 127.0.0.1 port 11434 after 0 ms: Could not connect to server` |
 
-다섯 문장 어디에도 원인은 없다. `ollama version`이 남기는 경고는 서버가 없다는 사실만 말하고, 이어서 클라이언트 버전을 따로 찍는다. 버전 확인은 서버 없이도 되니 이 경고만 보고 "설치가 깨졌다"고 판단하면 엉뚱한 곳을 고치게 된다.
+![Ollama 연결 실패가 갈리는 네 가지 분기 — 서버 없음, 다른 주소에 묶인 서버, 클라이언트가 보는 주소 불일치, 모델 이름 없음](/assets/images/posts/2026-12-09-ollama-four-branches.png)
 
-리눅스에서 `ollama run`이 "`ollama serve`를 실행하라"고 말하는 이유도 소스에 있다. CLI는 연결이 거부되면 앱을 자동으로 띄우려고 시도하는데, macOS·Windows용 구현은 앱 실행을 맡고 리눅스용은 그 자리에서 저 문장을 돌려준다. 그래서 같은 명령이 맥에서는 조용히 서버를 띄우고, 리눅스에서는 에러로 끝난다.
+다섯 문장 어디에도 원인은 없다. 파이썬 클라이언트 문장은 끝에 내려받기 주소(`https://ollama.com/download`)까지 붙어 나오지만, 그 주소도 무엇이 잘못됐는지는 알려 주지 않는다. `ollama version`이 남기는 경고는 서버가 없다는 사실만 말하고, 이어서 클라이언트 버전을 따로 찍는다. 버전 확인은 서버 없이도 되니 이 경고만 보고 "설치가 깨졌다"고 판단하면 엉뚱한 곳을 고치게 된다.
+
+리눅스에서 `ollama run`이 "`ollama serve`를 실행하라"고 말하는 이유도 소스에 있다. CLI는 연결이 거부되면 앱을 자동으로 띄우려고 시도하는데, macOS에서 Ollama.app으로 설치한 경우와 Windows용 구현은 앱 실행을 맡고, 리눅스용은 그 자리에서 저 문장을 돌려준다. 그래서 Ollama.app으로 설치한 맥에서는 같은 명령이 조용히 서버를 띄우고, 리눅스에서는 에러로 끝난다.
 
 ## 원인 1 · 11434에 아무것도 없다 (5분)
 
-Ollama 서버의 기본 주소는 `127.0.0.1:11434`다. 소스의 기본값도 그렇게 적혀 있고, 포트를 생략한 설정은 11434로 채워진다. 먼저 이 포트가 열려 있는지 본다.
+Ollama 서버의 기본 주소는 `127.0.0.1:11434`다. 소스의 기본값도 그렇게 적혀 있고, `OLLAMA_HOST`에 스킴 없이 호스트만 적어 포트를 빼면 11434로 채워진다. (`http://`를 붙이면 기본 포트가 80이 되는데, 이건 원인 3에서 따로 본다.) 먼저 이 포트가 열려 있는지 본다.
 
 ```bash
 curl -s http://127.0.0.1:11434/api/version
@@ -75,7 +77,7 @@ python -c "import os; print(os.environ.get('OLLAMA_HOST'))"
 
 스킴 없이 호스트만 적으면 11434가 붙지만, `http://`를 붙이면서 포트를 빼면 80번으로 해석된다. 서버를 11434에 띄워 놓고 클라이언트에 `http://127.0.0.1`만 적었다면, 포트를 생략한 것이 아니라 80번을 부르고 있는 셈이다. `OLLAMA_HOST`에는 포트까지 함께 적는 편이 안전하다.
 
-도커에서는 한 겹 더 갈린다. 컨테이너 안의 `localhost`는 컨테이너 자신이라, 호스트에서 띄운 Ollama를 `localhost:11434`로 부르면 언제나 실패한다. 공식 문서의 실행 예시처럼 `-p 11434:11434`로 포트를 내보냈다면, 다른 컨테이너에서는 호스트 IP나 Docker Desktop의 `host.docker.internal`을 써야 한다. 반대로 Ollama 자체를 컨테이너로 띄우면서 다른 기기에서 붙게 하려면 `-e OLLAMA_HOST=0.0.0.0`을 함께 줘야 한다. 포트만 내보내고 바인딩을 안 바꾸면 컨테이너 안에서만 열려 있다.
+도커에서는 한 겹 더 갈린다. 컨테이너 안의 `localhost`는 컨테이너 자신이라, 호스트에서 띄운 Ollama를 `localhost:11434`로 부르면 언제나 실패한다. 공식 문서의 실행 예시처럼 `-p 11434:11434`로 포트를 내보냈다면, 다른 컨테이너에서는 호스트 IP나 Docker Desktop의 `host.docker.internal`을 써야 한다. 반대로 Ollama 자체를 컨테이너로 띄우는 경우는 다르다. 공식 이미지는 `ENV OLLAMA_HOST=0.0.0.0:11434`로 빌드돼 있어 `-p 11434:11434`만으로 호스트 밖에서 붙는다. 이미지 안에서 `ollama serve`를 직접 띄우거나 바인딩을 `127.0.0.1`로 바꾼 이미지라면 `-e OLLAMA_HOST=0.0.0.0`이 필요하다.
 
 ## 원인 4 · 붙긴 붙었는데 모델이 없다 (HTTP 404)
 
