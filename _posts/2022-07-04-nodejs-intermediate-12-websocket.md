@@ -516,12 +516,12 @@ io.adapter(createAdapter(pubClient, subClient));
 
 ## 전송 방식 성능 비교
 
-| 방식 | 프로토콜 | 지연 시간 | 서버 부하 | 방화벽 호환성 | 브라우저 지원 |
-|------|---------|:--------:|:--------:|:-----------:|:----------:|
-| **WebSocket** | ws/wss | **~10ms** | 낮음 | ⚠️ 차단 가능 | 97% |
-| **HTTP Long Polling** | http/https | ~200ms | 높음 (지속적 연결) | ✅ 통과 | 100% |
-| **Server-Sent Events** | http/https | ~50ms | 낮음 | ✅ 통과 | 96% (IE 제외) |
-| **WebRTC DataChannel** | UDP/SCTP | **~5ms** | 중간 | ⚠️ NAT/방화벽 | 95% |
+| 방식 (프로토콜) | 지연 시간 | 서버 부하 | 방화벽·브라우저 |
+|---|---|---|---|
+| **WebSocket** · ws/wss | **~10ms** | 낮음 | ⚠️ 차단 가능 · 97% |
+| **HTTP Long Polling** · http/https | ~200ms | 높음 (지속적 연결) | ✅ 통과 · 100% |
+| **Server-Sent Events** · http/https | ~50ms | 낮음 | ✅ 통과 · 96% (IE 제외) |
+| **WebRTC DataChannel** · UDP/SCTP | **~5ms** | 중간 | ⚠️ NAT/방화벽 · 95% |
 
 ---
 

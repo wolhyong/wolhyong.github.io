@@ -345,12 +345,12 @@ even_squares_dict = {i: i ** 2 for i in range(10) if i % 2 == 0}
 
 **성능 비교표 — 각 방식별 실행 시간:**
 
-| 방식 | 예시 | 100만 회 | 메모리 | 가독성 |
-|------|------|:-------:|:-----:|:-----:|
-| for 루프 | `result = []; for x in data: result.append(fn(x))` | ~185ms | 중간 | ⭐⭐⭐ |
-| map() | `result = list(map(fn, data))` | ~150ms | 중간 | ⭐⭐⭐ |
-| 리스트 컴프리헨션 | `result = [fn(x) for x in data]` | ~95ms | 중간 | ⭐⭐⭐⭐⭐ |
-| 제너레이터 표현식 | `result = (fn(x) for x in data)` | ~2ms (생성만) | 매우 낮음 | ⭐⭐⭐⭐ |
+| 방식 | 예시 | 100만 회 | 메모리·가독성 |
+|---|---|---|---|
+| for 루프 | `result = []; for x in data: result.append(fn(x))` | ~185ms | 중간 · ⭐⭐⭐ |
+| map() | `result = list(map(fn, data))` | ~150ms | 중간 · ⭐⭐⭐ |
+| 리스트 컴프리헨션 | `result = [fn(x) for x in data]` | ~95ms | 중간 · ⭐⭐⭐⭐⭐ |
+| 제너레이터 표현식 | `result = (fn(x) for x in data)` | ~2ms (생성만) | 매우 낮음 · ⭐⭐⭐⭐ |
 
 ---
 
