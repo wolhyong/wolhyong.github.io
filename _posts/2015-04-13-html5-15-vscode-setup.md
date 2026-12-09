@@ -208,7 +208,7 @@ my-blog/
 7. 목록 태그 (ul, ol, li, dl)
 8. 테이블 태그 (table, tr, td, th)
 9. 폼 기초 (form, input, button, label)
-10. input type 한눈에 보기
+10. input type 전체 목록
 11. div와 span, 블록/인라인 요소
 12. 시맨틱 태그 (header, nav, main, article, section, footer)
 13. 메타 태그와 SEO 기초

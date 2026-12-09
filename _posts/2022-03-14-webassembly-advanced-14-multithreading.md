@@ -119,7 +119,7 @@ Lock-free는 다음과 같은 상황에서 효과적입니다: (1) **고성능 �
 
 Atomic 연산은 CPU 레벨에서 **중단되지 않는 단일 연산**을 보장합니다. 즉, 연산 도중 다른 스레드가 끼어들 수 없습니다.
 
-### WASM Atomic 명령어 완전 정리
+### WASM Atomic 명령어 전체 목록
 
 ```wat
 ;; 1. Atomic Load — 메모리에서 값을 원자적으로 읽음
@@ -184,11 +184,11 @@ atomic.fence
 
 ### 성능: Spin-lock vs Exponential Backoff vs Mutex
 
-| 락 방식 | 1 스레드 | 2 스레드 (경합 낮음) | 4 스레드 (경합 높음) | 특징 |
-|--------|---------|-------------------|-------------------|------|
-| **Spin-lock (기본)** | 10μs | 25μs | 120μs | CPU 100% 점유, 짧은 임계 영역에 적합 |
-| **Exponential Backoff** | 10μs | 20μs | 45μs | 대기 시간 지수 증가, CPU 효율 좋음 |
-| **OS Mutex (Wasmtime)** | 12μs | 35μs | 80μs | CPU 점유 안 함, 컨텍스트 스위칭 오버헤드 |
+| 락 방식 | 지연 (1 / 2 / 4 스레드) | 특징 |
+|---|---|---|
+| **Spin-lock (기본)** | 10μs · 25μs · 120μs | CPU 100% 점유, 짧은 임계 영역에 적합 |
+| **Exponential Backoff** | 10μs · 20μs · 45μs | 대기 시간 지수 증가, CPU 효율 좋음 |
+| **OS Mutex (Wasmtime)** | 12μs · 35μs · 80μs | CPU 점유 안 함, 컨텍스트 스위칭 오버헤드 |
 
 > **실전 노하우:** 임계 영역(critical section)이 1μs 미만이면 Spin-lock, 1~10μs면 Exponential Backoff, 10μs 이상이면 OS Mutex가 적합합니다. WASM 환경에서는 OS Mutex를 직접 사용할 수 없으므로, 긴 임계 영역은 JavaScript 레벨의 Worker 메시지 기반 동기화를 고려하세요.
 

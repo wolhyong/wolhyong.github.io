@@ -106,7 +106,7 @@ SQLC(SQL Compiler)는 SQL 쿼리를 분석하여 Go 코드를 생성합니다. �
 <details markdown="1">
 <summary><strong>Q: 연결 풀의 크기는 어떻게 결정하나요?</strong></summary>
 
-연결 풀 크기는 여러 요소를 고려하여 결정합니다: (1) **데이터베이스 연결 한도** — PostgreSQL의 `max_connections`(기본 100). (2) **동시 요청 수** — 예상되는 동시 HTTP 요청 수. (3) **쿼리 지연 시간** — 각 쿼리가 평균적으로 얼마나 오래 걸리는지. 공식: `PoolSize = (RequestPerSecond × QueryTimeSeconds) + Spare`. 너무 작으면 요청이 연결을 기다리며 블로킹됩니다. 너무 크면 데이터베이스에 부하가 가고 연결 리소스가 낭비됩니다. 일반적인 가이드라인: 10~50개 연결이 적절하며, 부하 테스트를 통해 조정합니다.
+연결 풀 크기는 여러 요소를 고려하여 결정합니다: (1) **데이터베이스 연결 한도** — PostgreSQL의 `max_connections`(기본 100). (2) **동시 요청 수** — 예상되는 동시 HTTP 요청 수. (3) **쿼리 지연 시간** — 각 쿼리가 평균적으로 얼마나 오래 걸리는지. 공식: `PoolSize = (RequestPerSecond × QueryTimeSeconds) + Spare`. 너무 작으면 요청이 연결을 기다리며 블로킹됩니다. 너무 크면 데이터베이스에 부하가 가고 연결 리소스가 낭비됩니다. 일반적인 기준으로는 10~50개 연결이 적절하며, 부하 테스트를 통해 조정합니다.
 
 </details>
 
