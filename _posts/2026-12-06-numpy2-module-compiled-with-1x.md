@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NumPy 2에서 모듈이 안 열릴 때 — numpy<2로 내려도 안 되는 이유"
+title: "NumPy 2에서 모듈이 안 열릴 때, numpy<2로 내려도 안 되는 이유"
 description: "numpy 2를 설치한 뒤 cv2나 pandas가 열리지 않으면 1.x로 빌드된 C 확장이 원인입니다. numpy<2로 내리라는 2024년 처방이 파이썬 3.13과 pandas 3.1에서 막히는 지점을 실제 설치 출력으로 확인하고, 어떤 모듈을 올려야 하는지 찾는 순서를 적었습니다."
 date: 2026-12-06 09:50:00 +0900
 category: python
@@ -97,7 +97,7 @@ fail cv2 ImportError numpy.core.multiarray failed to import
 
 한 가지 확인. 2024년 4월 이후 wheel은 numpy 1.x에서도 대개 그대로 돈다. pandas 2.2.2를 numpy 2.5.5에, opencv 4.10.0.84를 numpy 1.26.4에 각각 넣어 import되는 것을 확인했다. "올리면 다른 환경이 깨진다"는 걱정은 이 경우 대개 기우다.
 
-## 내리기: 파이썬 3.12까지는 된다
+## 내리기는 파이썬 3.12까지는 된다
 
 올릴 wheel이 정말 없으면 numpy를 내린다. 파이썬 3.12 이하에서는 여전히 된다. pandas 2.0.3과 numpy 2.4.6이 깨져 있던 환경에서 `pip install "numpy<2"`를 실행했다.
 

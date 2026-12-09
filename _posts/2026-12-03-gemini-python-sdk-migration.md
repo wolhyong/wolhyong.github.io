@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "제미나이 API 파이썬 코드가 안 돌 때 — google-generativeai 종료 이후 세 갈래"
-description: "google-generativeai는 2025-11-30에 지원이 끝났고, google-genai 3.7.0 안에서도 generate_content와 interactions가 서로 다른 객체를 돌려줍니다. 구 패키지의 FutureWarning, 반쯤 옮긴 파일의 AttributeError, 키가 없을 때 죽는 자리, 두 벌로 나뉜 예외 계층, 조용히 바뀐 모델 문자열을 직접 실행해 확인했습니다."
+title: "제미나이 API 파이썬 코드가 안 돌 때, google-generativeai 종료 이후 세 갈래"
+description: "google-generativeai는 2025-11-30에 지원이 끝났고, 뒤를 잇는 google-genai 안에서도 generate_content와 interactions가 서로 다른 객체를 돌려줍니다. 옮기다 만 파일에서 나오는 FutureWarning과 AttributeError, 조용히 바뀐 모델 문자열을 직접 실행해 확인했습니다."
 date: 2026-12-03 09:20:00 +0900
 category: gemini
 tags: [gemini-api, google-genai, python, sdk-migration, troubleshooting]

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "자바스크립트 실전 품질 — 에러 처리, 정규식, 성능, Web Worker, 테스트"
+title: "자바스크립트 실전 품질, 에러 처리와 정규식, 성능, Web Worker, 테스트"
 description: "실무 코드의 품질을 좌우하는 부분을 모았습니다. 커스텀 에러와 전역 핸들러, 정규식 패턴과 ReDoS 주의, 디바운스·메모이제이션, Web Worker 메시지 패싱, Jest 테스트와 ESLint·TypeScript 설정까지 다룹니다."
 date: 2026-11-28 14:00:00 +0900
 category: javascript

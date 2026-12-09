@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "자바스크립트 ES6+ 문법 — 구조 분해, 스프레드, Map·Set, 옵셔널 체이닝, 모듈"
+title: "자바스크립트 ES6+ 문법, 구조 분해와 스프레드, Map·Set, 옵셔널 체이닝, 모듈"
 description: "실무에서 매일 쓰는 ES6 이후 문법을 정리했습니다. 구조 분해와 스프레드, 템플릿 리터럴, 옵셔널 체이닝과 널 병합, Map·Set, Symbol·BigInt·Generator, ES Modules까지 예제로 다룹니다."
 date: 2026-11-28 13:00:00 +0900
 category: javascript

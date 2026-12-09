@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "자바스크립트 비동기 처리 — 이벤트 루프, Promise, async/await, fetch"
+title: "자바스크립트 비동기 처리, 이벤트 루프부터 Promise와 async/await, fetch까지"
 description: "자바스크립트가 싱글 스레드로 비동기를 처리하는 원리와 태스크·마이크로태스크 실행 순서, Promise 체이닝, async/await에서 직렬 실행이 되는 함정, fetch 에러 처리까지 정리했습니다."
 date: 2026-11-28 12:00:00 +0900
 category: javascript

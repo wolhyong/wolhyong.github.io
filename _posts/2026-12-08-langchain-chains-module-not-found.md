@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "ModuleNotFoundError: No module named 'langchain.chains' — 1.x에서 임포트가 사라진 자리"
+title: "ModuleNotFoundError: No module named 'langchain.chains', 1.x에서 임포트가 사라진 자리"
 description: "LangChain 1.0이 langchain.chains를 패키지에서 들어냈습니다. langchain-classic으로 두 줄에 끝나는 경우와, 그 두 줄이 langchain-core를 1.x로 끌어올려 다른 오류로 바꾸는 경우를 Python 3.12.16·langchain 1.5.2·classic 1.1.0에서 2026-12-08에 직접 확인했습니다."
 date: 2026-12-08 09:20:00 +0900
 category: langchain

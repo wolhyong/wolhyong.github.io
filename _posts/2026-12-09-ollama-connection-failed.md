@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Ollama 연결 실패 — Failed to connect to Ollama가 뜰 때 갈리는 네 가지와 확인 명령"
+title: "Ollama 연결 실패, Failed to connect to Ollama가 뜰 때 갈리는 네 가지와 확인 명령"
 description: "Ollama에 붙지 않을 때 클라이언트마다 다른 문장이 나옵니다. ollama 0.40.21과 파이썬 클라이언트 0.6.5, openai 3.66.0에서 실제로 확인한 문장과 함께 OLLAMA_HOST 바인딩, 컨테이너 안의 localhost, 모델 404를 순서대로 가르는 명령을 2026-12-09 기준으로 적었습니다."
 date: 2026-12-09 09:20:00 +0900
 category: ollama

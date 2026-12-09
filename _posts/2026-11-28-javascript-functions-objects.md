@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "자바스크립트 함수와 객체 — 스코프, this, 클로저, 프로토타입, 클래스"
+title: "자바스크립트 함수와 객체, 스코프와 this, 클로저, 프로토타입, 클래스"
 description: "자바스크립트 함수 선언 방식과 호이스팅, 렉시컬 스코프와 클로저, this 바인딩 4가지 규칙, 객체 복사, 프로토타입 체인과 클래스 문법을 코드로 정리했습니다."
 date: 2026-11-28 10:00:00 +0900
 category: javascript
@@ -175,7 +175,7 @@ function light() {
 
 `this`는 함수가 **어떻게 호출되었는지**에 따라 달라집니다. 선언 위치가 아닙니다.
 
-### 1. 일반 호출 — 전역 객체 또는 undefined
+### 1. 일반 호출이면 전역 객체 또는 undefined
 
 ```javascript
 function showThis() {
@@ -186,7 +186,7 @@ showThis();
 
 엄격 모드가 아닌 스크립트에서는 `window`, 모듈이나 `"use strict"`에서는 `undefined`입니다. 모듈 코드에서는 `undefined`가 나오는 쪽이 일반적입니다.
 
-### 2. 메서드 호출 — 호출한 객체
+### 2. 메서드 호출이면 호출한 객체
 
 ```javascript
 const user = {
@@ -198,7 +198,7 @@ const user = {
 user.greet(); // "홍길동"
 ```
 
-### 3. 명시적 바인딩 — call, apply, bind
+### 3. 명시적 바인딩, call과 apply, bind
 
 ```javascript
 function greet(greeting) {
@@ -212,7 +212,7 @@ const bound = greet.bind(user); // this가 고정된 새 함수
 bound("반가워");
 ```
 
-### 4. new 바인딩 — 새 인스턴스
+### 4. new 바인딩이면 새 인스턴스
 
 ```javascript
 function Person(name) {
@@ -298,7 +298,7 @@ const obj = {
 };
 ```
 
-### 복사: 얕은 복사와 깊은 복사
+### 복사는 얕은 복사와 깊은 복사로 갈린다
 
 ```javascript
 const original = { a: 1, b: { c: 2 } };
