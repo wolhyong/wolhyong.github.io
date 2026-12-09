@@ -246,16 +246,18 @@ curl https://get.wasmer.io -sSfL | sh
 node --experimental-wasi-unstable-preview1 app.wasm
 ```
 
-| 기능 | Wasmtime | Wasmer | Node.js WASI | WasmEdge |
-|------|---------|-------|-------------|---------|
-| **WASI preview1** | ✅ 완벽 | ✅ 완벽 | ✅ 기본 | ✅ 완벽 |
-| **네트워크 소켓** | ✅ TCP/UDP | ✅ TCP | ❌ | ✅ TCP/UDP |
-| **HTTP 클라이언트** | ✅ wasi-outbound-http | ✅ WAPM 패키지 | ✅ 내장 fetch | ✅ wasi-http |
-| **멀티스레딩** | ⚠️ 실험적 | ❌ | ❌ | ✅ |
-| **성능 (네이티브 대비)** | 85~95% | 80~90% | 70~80% | 90~95% |
-| **언어 바인딩** | Rust, C, Python, Go | Rust, C, Python, JS | JavaScript | Rust, C, Go |
-| **프로덕션 사용** | Fastly, Shopify | Wasmer Cloud | — | CNCF (sandbox) |
-| **시작 시간** | 1~3ms | 2~5ms | 10~50ms | 1~3ms |
+| 기능 | Wasmtime | Wasmer | WasmEdge |
+|---|---|---|---|
+| **WASI preview1** | ✅ 완벽 | ✅ 완벽 | ✅ 완벽 |
+| **네트워크 소켓** | ✅ TCP/UDP | ✅ TCP | ✅ TCP/UDP |
+| **HTTP 클라이언트** | ✅ wasi-outbound-http | ✅ WAPM 패키지 | ✅ wasi-http |
+| **멀티스레딩** | ⚠️ 실험적 | ❌ | ✅ |
+| **성능 (네이티브 대비)** | 85~95% | 80~90% | 90~95% |
+| **언어 바인딩** | Rust, C, Python, Go | Rust, C, Python, JS | Rust, C, Go |
+| **프로덕션 사용** | Fastly, Shopify | Wasmer Cloud | CNCF (sandbox) |
+| **시작 시간** | 1~3ms | 2~5ms | 1~3ms |
+
+표의 세 가지는 따로 설치해 쓰는 독립 실행형 런타임입니다. Node.js에 내장된 WASI는 v20 기준으로 아직 실험적입니다. preview1을 기본 지원하고 HTTP는 내장 fetch로 처리하지만 소켓과 멀티스레딩은 지원하지 않으며, 언어 바인딩은 자바스크립트뿐입니다. 성능은 네이티브 대비 70~80%, 시작 시간은 10~50ms입니다.
 
 ---
 

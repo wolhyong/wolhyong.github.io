@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "huggingface-cli command not found — 2.5에서 hf로 옮긴 로그인과 다운로드"
+title: "huggingface-cli command not found, 2.5에서 hf로 옮긴 로그인과 다운로드"
 description: "huggingface-cli는 1.0.0에서 사라졌고 지금은 hf만 남았습니다. 브라우저 승인으로 바뀐 로그인, HF_TOKEN이 저장 토큰을 이기는 순서, 로그인 안 함과 미승인이 같은 문구로 뭉개지는 이유, 1.0.x에서 hf가 죽는 조합을 직접 실행해 확인했습니다."
 date: 2026-12-04 09:30:00 +0900
 category: huggingface

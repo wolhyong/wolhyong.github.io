@@ -96,12 +96,12 @@ async function runWasi() {
 
 ### 2.1 엣지 플랫폼 비교
 
-| 플랫폼 | 실행 환경 | 콜드 스타트 | 언어 지원 | 가격 모델 | 한계 |
-|-------|---------|-----------|---------|---------|------|
-| **Fastly Compute@Edge** | Wasmtime (AOT) | 1~3ms | Rust, C, Go, JS | 요청 기반 (저렴) | 메모리 128MB |
-| **Cloudflare Workers** | V8 Isolate | 5~10ms | JS, Rust, C | 요청 기반 (매우 저렴) | CPU 30초 제한 |
-| **AWS Lambda** | Firecracker VM | 200~500ms | JS, Python, Java | 실행 시간 기반 | 콜드 스타트 느림 |
-| **AWS Lambda (WASM)** | Wasmtime | 1~5ms | Rust, C, Go | 실행 시간 기반 | 제한된 API |
+| 플랫폼 (실행 환경) | 콜드 스타트 | 언어 지원 | 가격 모델·한계 |
+|---|---|---|---|
+| **Fastly Compute@Edge** · Wasmtime (AOT) | 1~3ms | Rust, C, Go, JS | 요청 기반 (저렴) · 메모리 128MB |
+| **Cloudflare Workers** · V8 Isolate | 5~10ms | JS, Rust, C | 요청 기반 (매우 저렴) · CPU 30초 제한 |
+| **AWS Lambda** · Firecracker VM | 200~500ms | JS, Python, Java | 실행 시간 기반 · 콜드 스타트 느림 |
+| **AWS Lambda (WASM)** · Wasmtime | 1~5ms | Rust, C, Go | 실행 시간 기반 · 제한된 API |
 
 ```rust
 // Rust — Fastly Compute@Edge WASM 애플리케이션
@@ -221,14 +221,14 @@ function benchmark(iterations = 1000) {
 
 #### 작업 유형별 성능 비교
 
-| 작업 | JavaScript | WASM | 네이티브 C | WASM/네이티브 비율 |
-|------|-----------|------|-----------|-----------------|
-| **피보나치 40 (재귀)** | 1,850ms | 490ms | 420ms | 85% |
-| **행렬 곱셈 1000x1000** | 2,450ms | 320ms | 280ms | 88% |
-| **JSON 파싱 100MB** | 2,100ms | 52ms (simdjson) | 45ms | 86% |
-| **이미지 리사이즈 4K** | 380ms | 55ms | 48ms | 87% |
-| **파일 I/O 100MB 읽기** | 12ms | 15ms | 8ms | 53% (I/O 오버헤드) |
-| **정규표현식 매칭** | 85ms | 220ms | 200ms | 91% (JS 엔진 최적화) |
+| 작업 | JavaScript | WASM (네이티브 대비) | 네이티브 C |
+|------|-----------|-------------------|-----------|
+| **피보나치 40 (재귀)** | 1,850ms | 490ms (85%) | 420ms |
+| **행렬 곱셈 1000x1000** | 2,450ms | 320ms (88%) | 280ms |
+| **JSON 파싱 100MB** | 2,100ms | 52ms (simdjson, 86%) | 45ms |
+| **이미지 리사이즈 4K** | 380ms | 55ms (87%) | 48ms |
+| **파일 I/O 100MB 읽기** | 12ms | 15ms (53%, I/O 오버헤드) | 8ms |
+| **정규표현식 매칭** | 85ms | 220ms (91%, JS 엔진 최적화) | 200ms |
 
 > **⚠️ I/O 작업에서의 WASM 한계:** 파일 I/O는 WASM이 직접 수행하지 않고 WASI → 호스트 시스템 콜을 통해 처리됩니다. 이 과정에서 WASI 레이어의 오버헤드(약 1~5μs/호출)가 추가됩니다. 따라서 **순수 계산 작업**에서는 WASM이 JS보다 3~10배 빠르지만, **I/O 바운드 작업**에서는 오히려 JS보다 약간 느릴 수 있습니다.
 

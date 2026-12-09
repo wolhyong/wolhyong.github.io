@@ -289,7 +289,7 @@ console.log(`타이머 1000개 등록 시간: ${Date.now() - start}ms`);
 
 ### 논블로킹 I/O의 실제 동작
 
-파일 읽기 요청이 들어왔을 때 Node.js의 내부 처리 흐름을 단계별로 살펴보겠습니다.
+파일 읽기 요청이 들어왔을 때 Node.js의 내부 처리 흐름은 단계별로 이렇게 흘러갑니다.
 
 ```javascript
 const fs = require('fs');
@@ -382,7 +382,7 @@ node --version    # v18.x.x (LTS)
 npm --version     # 9.x.x
 ```
 
-### Node.js 버전 선택 가이드
+### Node.js 버전 선택 기준
 
 | 버전 | 특징 | 권장 대상 |
 |------|------|-----------|
@@ -392,7 +392,7 @@ npm --version     # 9.x.x
 
 **실전 노하우:** 프로덕션 환경에서는 항상 LTS 버전을 사용하세요. Current 버전은 최대 6개월 후 LTS로 전환되지만, 그 사이에 breaking change가 도입될 수 있습니다. `nvm ls-remote --lts`로 최신 LTS 버전을 확인할 수 있습니다.
 
-## 첫 번째 Node.js 프로그램 — 단계별 가이드
+## 첫 번째 Node.js 프로그램, 단계별로 따라 하기
 
 ### 1. 프로젝트 디렉토리 생성
 

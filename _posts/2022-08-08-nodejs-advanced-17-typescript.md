@@ -21,7 +21,7 @@ TypeScript는 JavaScript의 슈퍼셋으로, 정적 타입을 추가하여 런�
 
 ## 왜 TypeScript인가? — 측정 데이터로 보는 생산성
 
-실제 프로덕션 사례를 통해 TypeScript의 가치를 정량적으로 살펴보겠습니다.
+실제 프로덕션 사례를 통해 TypeScript의 가치를 정량적으로 확인합니다.
 
 ### 버그 발견율 비교
 
@@ -246,11 +246,11 @@ type BaseEntity = WithTimestamps & SoftDeletable;
 
 ### any, unknown, never — 3가지 특수 타입의 차이
 
-| 타입 | 의미 | 할당 가능 | 사용 가능한 연산 | 권장 사용처 |
-|------|------|-----------|----------------|------------|
-| `any` | 타입 검사 완전 무시 | 모든 타입 ← → all | 모든 연산 가능 (타입 검사 우회) | 마이그레이션 과도기, 정말 어쩔 수 없을 때 |
-| `unknown` | 타입을 알 수 없음 | 모든 타입 → unknown | 비교/typeof/instanceof만 가능 | 외부 입력, API 응답, 파싱 결과 |
-| `never` | 절대 발생하지 않는 타입 | never → 모든 타입 | (값을 가질 수 없음) | 철저한 검사(exhaustive check), 무한 루프 |
+| 타입 | 의미와 할당 | 사용 가능한 연산 | 권장 사용처 |
+|---|---|---|---|
+| `any` | 타입 검사 완전 무시 · 모든 타입 ← → all | 모든 연산 가능 (타입 검사 우회) | 마이그레이션 과도기, 정말 어쩔 수 없을 때 |
+| `unknown` | 타입을 알 수 없음 · 모든 타입 → unknown | 비교/typeof/instanceof만 가능 | 외부 입력, API 응답, 파싱 결과 |
+| `never` | 절대 발생하지 않는 타입 · never → 모든 타입 | (값을 가질 수 없음) | 철저한 검사(exhaustive check), 무한 루프 |
 
 ```typescript
 // any — 위험

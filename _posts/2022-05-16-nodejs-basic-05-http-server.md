@@ -490,12 +490,12 @@ const server = http.createServer(async (req, res) => {
 
 **성능 측정 — 정적 파일 서빙 방식별 성능:**
 
-| 방식 | 100KB 파일 | 1MB 파일 | 10MB 파일 | 특징 |
-|------|-----------|---------|----------|------|
-| `readFile` (동기) | 0.3ms | 2ms | 20ms | 간단하지만 메인 스레드 블로킹 |
-| `readFile` (비동기) | 0.5ms | 3ms | 25ms | 스레드 풀 사용, 파일 전체를 메모리에 로드 |
-| `createReadStream` | 0.8ms | 4ms | 15ms | 메모리 효율적, 점진적 전송 |
-| `sendFile` (Express) | 0.6ms | 3ms | 18ms | 자동 최적화 포함 |
+| 방식 | 처리 시간 (100KB / 1MB / 10MB) | 특징 |
+|---|---|---|
+| `readFile` (동기) | 0.3ms · 2ms · 20ms | 간단하지만 메인 스레드 블로킹 |
+| `readFile` (비동기) | 0.5ms · 3ms · 25ms | 스레드 풀 사용, 파일 전체를 메모리에 로드 |
+| `createReadStream` | 0.8ms · 4ms · 15ms | 메모리 효율적, 점진적 전송 |
+| `sendFile` (Express) | 0.6ms · 3ms · 18ms | 자동 최적화 포함 |
 
 ## CORS 헤더 처리
 

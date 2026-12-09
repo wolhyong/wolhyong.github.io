@@ -24,15 +24,15 @@ Java Collections Framework는 데이터를 저장하고 조작하기 위한 통�
 
 ## 컬렉션 주요 구현체
 
-| 인터페이스 | 구현체 | 내부 구조 | 정렬 | 중복 | 순서 | 검색 | 삽입/삭제 |
-|-----------|--------|----------|:---:|:---:|:---:|:---:|:--------:|
-| **List** | ArrayList | 동적 배열 | ❌ | ✅ | ✅ | O(1) | O(n) |
-| **List** | LinkedList | 이중 연결 리스트 | ❌ | ✅ | ✅ | O(n) | O(1)* |
-| **Set** | HashSet | HashMap 기반 | ❌ | ❌ | ❌ | O(1) | O(1) |
-| **Set** | TreeSet | Red-Black Tree | ✅ | ❌ | ✅ | O(log n) | O(log n) |
-| **Map** | HashMap | 해시 테이블 | ❌ | 키만 | ❌ | O(1) | O(1) |
-| **Map** | TreeMap | Red-Black Tree | ✅ | 키만 | ✅ | O(log n) | O(log n) |
-| **Queue** | PriorityQueue | 힙(Heap) | ✅ | ✅ | ✅ | O(1) | O(log n) |
+| 인터페이스·구현체 | 내부 구조 | 정렬·중복·순서 | 검색·삽입/삭제 |
+|---|---|---|---|
+| **List** · ArrayList | 동적 배열 | ❌ · ✅ · ✅ | O(1) · O(n) |
+| **List** · LinkedList | 이중 연결 리스트 | ❌ · ✅ · ✅ | O(n) · O(1)* |
+| **Set** · HashSet | HashMap 기반 | ❌ · ❌ · ❌ | O(1) · O(1) |
+| **Set** · TreeSet | Red-Black Tree | ✅ · ❌ · ✅ | O(log n) · O(log n) |
+| **Map** · HashMap | 해시 테이블 | ❌ · 키만 · ❌ | O(1) · O(1) |
+| **Map** · TreeMap | Red-Black Tree | ✅ · 키만 · ✅ | O(log n) · O(log n) |
+| **Queue** · PriorityQueue | 힙(Heap) | ✅ · ✅ · ✅ | O(1) · O(log n) |
 
 ---
 

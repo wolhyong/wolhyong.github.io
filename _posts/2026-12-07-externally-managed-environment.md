@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "error: externally-managed-environment — pip이 거부하는 조건과 환경별로 다른 답"
+title: "error: externally-managed-environment가 뜨는 조건과 환경별로 다른 답"
 description: "우분투 24.04, Homebrew, uv로 설치한 파이썬에서 pip install이 막히는 건 표준 라이브러리 폴더의 EXTERNALLY-MANAGED 파일 때문입니다. 그 파일의 Error 값이 안내문을 바꾸는 것과, --user는 막히고 --target·--prefix는 통과하는 조건을 pip 24.3.1에서 직접 확인했습니다."
 date: 2026-12-07 09:20:00 +0900
 category: python

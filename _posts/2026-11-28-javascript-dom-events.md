@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "자바스크립트 DOM과 이벤트 — 요소 조작, 이벤트 위임, 웹 스토리지"
+title: "자바스크립트 DOM과 이벤트, 요소 조작부터 이벤트 위임과 웹 스토리지까지"
 description: "DOM 요소를 선택하고 만들고 지우는 방법, textContent와 innerHTML의 차이, 이벤트 버블링과 위임 패턴, localStorage·IndexedDB 선택 기준을 예제로 정리했습니다."
 date: 2026-11-28 11:00:00 +0900
 category: javascript

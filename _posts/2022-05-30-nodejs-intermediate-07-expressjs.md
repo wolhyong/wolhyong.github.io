@@ -202,14 +202,14 @@ app.use('/api/users', userRouter);  // /api/users로 마운트
 
 ## 미들웨어 유형별 비교
 
-| 유형 | 등록 방식 | 파라미터 | 실행 조건 | 예시 | 성능 오버헤드 |
-|------|----------|:-------:|----------|------|:-----------:|
-| **애플리케이션** | `app.use(fn)` | (req, res, next) | 모든 요청 | 로깅, CORS | ~0.01ms |
-| **경로별** | `app.use('/api', fn)` | (req, res, next) | 경로 일치 | 인증 | ~0.02ms |
-| **라우트별** | `app.get('/x', fn1, fn2)` | (req, res, next) | 메서드+경로 일치 | 입력 검증 | ~0.02ms |
-| **에러 처리** | `app.use(fn)` | **(err, req, res, next)** | next(err) 호출 시 | 에러 응답 | ~0.01ms |
-| **내장** | `express.json()` | 라이브러리 | Content-Type 확인 | JSON 파싱 | ~0.1~1ms |
-| **서드파티** | `cors()`, `helmet()` | 라이브러리 | 모든 요청 | CORS 처리 | ~0.1~0.5ms |
+| 유형 | 등록 방식과 파라미터 | 실행 조건과 예시 | 성능 오버헤드 |
+|---|---|---|---|
+| **애플리케이션** | `app.use(fn)` · (req, res, next) | 모든 요청 · 로깅, CORS | ~0.01ms |
+| **경로별** | `app.use('/api', fn)` · (req, res, next) | 경로 일치 · 인증 | ~0.02ms |
+| **라우트별** | `app.get('/x', fn1, fn2)` · (req, res, next) | 메서드+경로 일치 · 입력 검증 | ~0.02ms |
+| **에러 처리** | `app.use(fn)` · **(err, req, res, next)** | next(err) 호출 시 · 에러 응답 | ~0.01ms |
+| **내장** | `express.json()` · 라이브러리 | Content-Type 확인 · JSON 파싱 | ~0.1~1ms |
+| **서드파티** | `cors()`, `helmet()` · 라이브러리 | 모든 요청 · CORS 처리 | ~0.1~0.5ms |
 
 ---
 
@@ -432,14 +432,14 @@ my-express-app/
 
 ## 미들웨어 라이브러리 비교
 
-| 라이브러리 | 용도 | 설치 명령어 | 성능 영향 | 대안 |
-|-----------|------|-----------|:--------:|------|
-| **`cors`** | Cross-Origin 요청 허용 | `npm i cors` | ~0.1ms | 직접 구현 (간단한 경우) |
-| **`helmet`** | HTTP 보안 헤더 15종 | `npm i helmet` | ~0.3ms | 각 헤더 직접 설정 |
-| **`compression`** | Gzip/Brotli 압축 | `npm i compression` | ~1~5ms | Nginx 레벨 압축 |
-| **`morgan`** | HTTP 요청 로깅 | `npm i morgan` | ~0.05ms | Winston 커스텀 |
-| **`express-rate-limit`** | 속도 제한 | `npm i express-rate-limit` | ~0.1ms | Nginx 레벨 제한 |
-| **`cookie-parser`** | 쿠키 파싱 | `npm i cookie-parser` | ~0.05ms | 수동 파싱 |
+| 라이브러리 | 용도와 설치 | 성능 영향 | 대안 |
+|---|---|---|---|
+| **`cors`** | Cross-Origin 요청 허용 · `npm i cors` | ~0.1ms | 직접 구현 (간단한 경우) |
+| **`helmet`** | HTTP 보안 헤더 15종 · `npm i helmet` | ~0.3ms | 각 헤더 직접 설정 |
+| **`compression`** | Gzip/Brotli 압축 · `npm i compression` | ~1~5ms | Nginx 레벨 압축 |
+| **`morgan`** | HTTP 요청 로깅 · `npm i morgan` | ~0.05ms | Winston 커스텀 |
+| **`express-rate-limit`** | 속도 제한 · `npm i express-rate-limit` | ~0.1ms | Nginx 레벨 제한 |
+| **`cookie-parser`** | 쿠키 파싱 · `npm i cookie-parser` | ~0.05ms | 수동 파싱 |
 
 ---
 

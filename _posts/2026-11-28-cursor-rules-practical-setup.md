@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Cursor 규칙 파일, 매번 같은 설명 하지 않게 만드는 법 — .cursorrules에서 .cursor/rules까지"
+title: "Cursor 규칙 파일로 매번 같은 설명 하지 않게 만드는 법, .cursorrules에서 .cursor/rules까지"
 description: "Cursor가 채팅마다 다른 코드를 내는 건 규칙을 넘기지 않았기 때문입니다. 실제로 쓰는 규칙 파일 예시, 규칙이 무시될 때 확인할 것, 길어졌을 때 컨텍스트가 뭉개지는 지점까지 짚었습니다."
 date: 2026-11-28 09:30:00 +0900
 category: cursor

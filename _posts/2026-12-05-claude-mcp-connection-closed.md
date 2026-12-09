@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "claude mcp 연결 실패 — Connection closed와 McpError를 가르는 순서"
+title: "claude mcp 연결 실패, Connection closed와 McpError를 가르는 순서"
 description: "MCP 서버가 붙지 않으면 클라이언트는 Connection closed 하나만 보여줍니다. mcp 2.0이 지운 FastMCP와 McpError, uvx 설정에 mcp<2를 거는 법, 의존성에서 먼저 막히는 경우를 mcp 2.3.0과 1.30.0에서 직접 실행해 갈랐습니다."
 date: 2026-12-05 09:35:00 +0900
 category: claude-api
@@ -75,7 +75,7 @@ has no attribute 'serverInfo'
 
 2.3.0에서 `t.input_schema`는 있고 `t.inputSchema`는 없다. 와이어 포맷은 여전히 `inputSchema`라서, JSON을 직접 만지는 코드와 SDK 객체를 쓰는 코드가 서로 다른 이름을 쓴다. 이 지점에서 헷갈리면 "분명 응답에는 있는데 코드에서는 없다"는 상황이 된다.
 
-## 남의 서버를 쓰는 경우: 설정에 한 줄
+## 남의 서버를 쓰는 경우에는 설정에 한 줄
 
 직접 만든 서버가 아니라 남이 만든 서버를 `uvx`로 띄우는 쪽이라면 손댈 곳은 설정 파일이다. 오래된 버전을 핀으로 고정한 서버를 그대로 실행해 봤다.
 
@@ -112,7 +112,7 @@ from 'mcp.shared.exceptions'. Did you mean: 'MCPError'?
 - `@2026.7.10`처럼 버전을 고정한 설정 — 핀을 풀거나 `--with "mcp<2"`를 추가한다.
 - v1 코드로 만든 사내 서버 — 고칠 시간이 없으면 `--with "mcp<2"`로 임시 고정하고, 이후에 코드를 옮긴다.
 
-## 내 서버를 만드는 경우: 바뀐 20줄
+## 내 서버를 만드는 경우에는 바뀐 20줄
 
 2.3.0에서 실제로 돌아간 최소 서버다. 타입 힌트가 입력 스키마가 되고, 독스트링이 도구 설명이 된다.
 
@@ -189,7 +189,7 @@ JSONRPCResponse,JSONRPCError]
 
 2.3.0은 이 줄을 로그로 남기고 넘어갔지만, 같은 줄이 클라이언트 버전과 타이밍에 따라 연결을 끊는 원인이 된다. 공식 문서도 stdio 서버는 stdout에 쓰지 말고 stderr로 로그를 남기라고 적는다. `print()` 대신 `logging`을 쓰고, 로거가 stderr로 나가는지 확인한다.
 
-## 그래도 안 되면: 프로토콜 세대
+## 그래도 안 되면 프로토콜 세대를 본다
 
 2026년 7월 28일 스펙부터 클라이언트가 `server/discover`로 서버가 지원하는 버전을 먼저 묻는 흐름이 생겼다. 서버가 그 요청을 모르면 `UnsupportedProtocolVersionError`(`-32022`)가 돌아오고, `data` 필드에 지원 버전 목록이 붙는다. 오래된 Inspector 명령이나 오래된 클라이언트로 테스트할 때 이 지점에서 갈리는 경우가 있다. 이 항목은 공식 문서 대조로만 확인했고, 직접 재현하지는 않았다.
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "랭체인 랭그래프 차이 — 1.5에서 같은 환불 에이전트를 두 방식으로 만들면"
+title: "랭체인 랭그래프 차이, 1.5에서 같은 환불 에이전트를 두 방식으로 만들면"
 description: "LangChain 1.5.2와 LangGraph 1.2.25 기준입니다. create_agent와 StateGraph로 같은 환불 승인 에이전트를 만들고, 체크포인터·interrupt·미들웨어가 어디서 갈리는지 직접 실행해 확인했습니다. 0.x 글을 따라 하다 나는 ModuleNotFoundError와 RuntimeError도 함께 적었습니다."
 date: 2026-12-02 09:15:00 +0900
 category: langchain
@@ -56,7 +56,7 @@ No module named 'langchain.chains'
 
 마지막 조건이 핵심이다. 승인을 기다리는 동안 상태를 어딘가에 저장해야 하니, 두 방식 모두 체크포인터가 필요해진다. 여기서부터 코드가 갈린다.
 
-### create_agent: 도구 이름으로 승인 지점을 건다
+### create_agent는 도구 이름으로 승인 지점을 건다
 
 ```python
 from langchain.agents import create_agent
@@ -111,7 +111,7 @@ Interrupt(value={
 
 재개는 `Command(resume={"decisions": [...]})`로 한다. 기본 동작은 모델 한 번의 응답에 걸린 도구 호출을 한 번에 묶어 묻는 배치 모드다. 그래서 결정도 호출 순서대로 리스트로 준다. 도구 호출 하나마다 따로 물으려면 `interrupt_mode="per_call"`을 쓰는데, 이 옵션은 `langchain` 1.4.6 이상에서만 있다.
 
-### StateGraph: 승인 노드를 직접 끼운다
+### StateGraph는 승인 노드를 직접 끼운다
 
 ```python
 # ORDERS와 환불 규칙은 앞 예제와 같다
