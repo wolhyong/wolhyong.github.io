@@ -52,7 +52,7 @@ demo: python3 /work/proj/server.py - ✘ Failed to connect (CONNECTION_CLOSED: C
 
 여기서 알 수 있는 건 두 가지다. 신뢰하지 않은 폴더에서는 서버를 아예 띄우지 않고 확인도 하지 않는다는 것, 그리고 신뢰한 뒤에 뜨는 `Connection closed`는 서버가 띄워지긴 했는데 곧 죽었다는 뜻이라는 것이다. 뒤에서 다룰 실행 환경 문제는 대부분 이 두 번째 문구로 나타난다.
 
-프로젝트 단위로 붙이는 `.mcp.json`은 한 단계가 더 있다. 저장소에 파일을 두고 `claude mcp list`를 부르면 서버가 연결되지 않은 채로 기다린다.
+프로젝트 단위로 붙이는 `.mcp.json`은 한 단계가 더 있다. 저장소에 파일을 두고 `claude mcp list`를 부르면 서버를 연결하지 않은 채로 승인을 기다린다.
 
 ```text
 demo2: /work/venv/bin/python /work/proj/server.py - ⏸ Pending approval (run `claude` to approve)
