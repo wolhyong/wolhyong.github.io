@@ -1,0 +1,43 @@
+{%- if site.google_analytics and site.google_analytics != "" -%}
+<!-- ========================
+     GA4 스크롤 깊이(25%·50%·75%) 측정
+     스크롤 이벤트를 passive + requestAnimationFrame으로 묶어 계산하고,
+     각 마일스톤에 처음 도달했을 때 페이지 로드당 1회씩만 scroll_depth 이벤트를 보냅니다.
+========================= -->
+<script>
+(function () {
+  var milestones = [25, 50, 75];
+  var reached = {};
+  var ticking = false;
+  var last = milestones[milestones.length - 1];
+
+  function check() {
+    ticking = false;
+    if (typeof window.gtag !== 'function') return;
+    var height = document.documentElement.scrollHeight;
+    if (!height) return;
+    var percent = ((window.scrollY + window.innerHeight) / height) * 100;
+    for (var i = 0; i < milestones.length; i++) {
+      var m = milestones[i];
+      if (!reached[m] && percent >= m) {
+        reached[m] = true;
+        window.gtag('event', 'scroll_depth', { scroll_depth: m + '%' });
+      }
+    }
+    if (reached[last]) window.removeEventListener('scroll', onScroll);
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(check);
+    } else {
+      setTimeout(check, 150);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+{%- endif -%}
