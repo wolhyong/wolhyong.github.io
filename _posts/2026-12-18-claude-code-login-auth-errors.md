@@ -17,7 +17,7 @@ image: "/assets/images/posts/2026-12-18-claude-auth-thumbnail.jpg"
 
 ## 먼저 claude auth status를 친다
 
-로그인 상태를 찍어 보는 명령이 따로 있다. `claude auth status`는 JSON을 출력하는데, 이 중에서 볼 값은 세 개다.
+로그인 상태를 찍어 보는 명령이 따로 있다. `claude auth status`는 2.1.352에서 옵션 없이 JSON을 출력하는데, 이 중에서 볼 값은 세 개다.
 
 ```bash
 claude auth status
@@ -31,7 +31,7 @@ claude auth status
 }
 ```
 
-실제 출력에는 `apiProvider`, `configDirectory`, `loginExpiresAt` 같은 키가 더 붙는다. 위에는 갈리는 값만 옮겼다. `authMethod`에 들어오는 값은 네 가지였다.
+실제 출력에는 `apiProvider`, `configDirectory`, `loginExpiresAt` 같은 키가 더 붙는다. 로그인 파일이 있을 때는 `email`, `orgName` 키도 함께 나온다. 위에는 갈리는 값만 옮겼다. `authMethod`에 들어오는 값은 네 가지였다.
 
 | `authMethod` | 지금 집은 자격 증명 |
 | --- | --- |
