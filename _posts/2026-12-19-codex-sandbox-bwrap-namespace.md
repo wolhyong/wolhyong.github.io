@@ -114,7 +114,9 @@ user (/path/to/config.toml): `frobnicate` is ignored.
 
 길은 세 가지다. 어느 쪽이든 샌드박스를 포기하는 양이 다르다.
 
-첫째, 커널과 컨테이너 설정을 푼다. 호스트에서 사용자 네임스페이스를 허용하고, 도커라면 seccomp 프로필이나 권한 옵션을 조정하는 방식이다. 이 환경에서는 호스트에 손댈 수 없어 실제로 풀리는지까지 확인하지 못했다. 대신 풀기 전에 물어야 할 것이 있다. 샌드박스를 세우려고 컨테이너 격리를 푸는 셈이라, 그 컨테이너가 무엇을 지키고 있었는지에 따라 손익이 뒤집힌다.
+첫째, 커널과 컨테이너 설정을 푼다. 이 문구가 오래 알려진 자리이고, 원인이 두 갈래로 보고돼 있다. 버블래프 저장소의 논의(#505)에서는 도커 기본 seccomp 필터가 네임스페이스 생성에 필요한 `clone`과 `unshare`를 막는다는 점을, 같은 논의와 codex 이슈(#16211, 0.117.0에서 WSL2 도커 안에서 같은 문구)에서는 우분투 24.04의 AppArmor 정책이 bwrap의 사용자 네임스페이스 생성을 막는다는 점을 든다. 그래서 현장에서 쓰이는 옵션이 `--security-opt seccomp=unconfined`와 `--security-opt apparmor=unconfined` 두 줄이다. `--privileged`도 같은 문구를 없애지만, 이 환경처럼 필요한 권한만 떼어 둔 곳에서는 너무 넓은 문을 연다.
+
+이 환경의 세 줄이 그 두 갈래 중 어느 쪽인지도 말해 준다. seccomp 필터가 걸려 있고(`Seccomp: 2`), 권한 집합이 비어 있고(`CapEff: 0`), 사용자 네임스페이스 최대값이 0이다. 앞의 두 줄은 컨테이너 실행 옵션 쪽을, 마지막 한 줄은 커널 쪽을 가리킨다. 다만 이 컨테이너는 호스트에 손댈 수 없어 옵션을 바꿔 실제로 풀리는지까지는 확인하지 못했다.
 
 둘째, 이미 바깥에서 격리된 환경이라고 판단되면 샌드박스를 아예 끈다. `--dangerously-bypass-approvals-and-sandbox`가 그 플래그이고, 도움말은 이렇게 경고한다. "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed". 다만 이 플래그가 실제로 명령을 어떻게 실행하는지는 API 호출이 필요해서 여기서 확인하지 못했다. 확인한 것은 플래그가 존재하고 어떤 문구로 경고하는지까지다.
 
