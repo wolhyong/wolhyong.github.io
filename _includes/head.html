@@ -33,7 +33,15 @@
 <meta name="description" content="{% if page.description %}{{ page.description | strip_html | truncate: 160 }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | truncate: 160 }}{% endif %}">
 <meta name="keywords" content="{% if page.tags %}{{ page.tags | join: ', ' }}, {% endif %}그레이해커, greyhacker, greyhack, 그레이헷, wolhyong, Wolhyong, 개발 블로그, 프로그래밍, 웹개발, 코딩, 알고리즘, 백엔드">
 <meta name="author" content="{{ site.author.name }}">
+{%- assign is_noindex = false -%}
+{%- if page.noindex or page.url == '/404.html' or page.url contains '/page/' -%}
+  {%- assign is_noindex = true -%}
+{%- endif -%}
+{%- if is_noindex %}
+<meta name="robots" content="noindex, follow">
+{%- else %}
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+{%- endif %}
 <meta name="language" content="Korean">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 

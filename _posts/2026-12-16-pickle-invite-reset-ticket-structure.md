@@ -17,7 +17,7 @@ image: "/assets/images/posts/2026-12-16-pickle-invite-reset-ticket.png"
 
 ## 초대는 링크 열기와 인증까지 한 흐름이다
 
-초대 링크는 두 개다. 먼저 1차 링크 **[https://pickle.com/i/RB2GBDXYRZMJ](https://pickle.com/i/RB2GBDXYRZMJ)** 를 눌러 보고, 초대장이 없다면 2차 링크 **[https://pickle.com/i/XPQZLX9SK8HX](https://pickle.com/i/XPQZLX9SK8HX)** 를 누른다. 초대장은 계속 충전되므로 두 링크 모두 눌러 봐야 지금 남은 초대장이 있는지 확인할 수 있다. 링크를 연 다음 앱 설치와 같은 번호 인증까지 마쳐야 초대가 붙고, 순서를 바꾸면 붙지 않는다.
+초대 링크는 두 개다. 먼저 1차 링크 **[https://pickle.com/i/RB2GBDXYRZMJ](https://pickle.com/i/RB2GBDXYRZMJ){: rel="sponsored nofollow noopener noreferrer"}** 를 눌러 보고, 초대장이 없다면 2차 링크 **[https://pickle.com/i/XPQZLX9SK8HX](https://pickle.com/i/XPQZLX9SK8HX){: rel="sponsored nofollow noopener noreferrer"}** 를 누른다. 초대장은 계속 충전되므로 두 링크 모두 눌러 봐야 지금 남은 초대장이 있는지 확인할 수 있다. 링크를 연 다음 앱 설치와 같은 번호 인증까지 마쳐야 초대가 붙고, 순서를 바꾸면 붙지 않는다.
 
 | 단계 | 하는 일 | 놓치기 쉬운 것 |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ SNS 후기는 글 링크를 제출한 뒤 검토 중으로 표시되고, 확인�
 
 ## 가입 전에 확인할 것
 
-- 초대 링크는 1차 [https://pickle.com/i/RB2GBDXYRZMJ](https://pickle.com/i/RB2GBDXYRZMJ) 를 먼저 눌러 보고, 초대장이 없다면 2차 [https://pickle.com/i/XPQZLX9SK8HX](https://pickle.com/i/XPQZLX9SK8HX) 를 누른다. 초대장은 계속 충전되므로 두 링크 모두 눌러 봐야 지금 남은 초대장이 있는지 확인할 수 있다.
+- 초대 링크는 1차 [https://pickle.com/i/RB2GBDXYRZMJ](https://pickle.com/i/RB2GBDXYRZMJ){: rel="sponsored nofollow noopener noreferrer"} 를 먼저 눌러 보고, 초대장이 없다면 2차 [https://pickle.com/i/XPQZLX9SK8HX](https://pickle.com/i/XPQZLX9SK8HX){: rel="sponsored nofollow noopener noreferrer"} 를 누른다. 초대장은 계속 충전되므로 두 링크 모두 눌러 봐야 지금 남은 초대장이 있는지 확인할 수 있다.
 - 링크는 휴대폰에서 연 다음 앱 설치와 같은 번호 인증까지 마친다.
 - 대가성 고지: 가입과 인증을 마치면 링크를 발급한 쪽과 가입한 쪽 모두 전체 초기화 티켓을 받는다. 1차 링크는 필자 계정, 2차 링크는 동료 피클 계정 앞으로 발급됐다.
 - 티켓은 이미 쓴 사용량만 되돌리므로 한도가 찰 때 쓰는 편이 낭비가 적다.
