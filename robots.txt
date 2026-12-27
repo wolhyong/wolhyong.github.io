@@ -1,10 +1,8 @@
 User-agent: *
 Allow: /
 
-# Sitemaps
+# Sitemap (sitemap_index.xml → sitemap.xml)
 Sitemap: https://wolhyong.github.io/sitemap_index.xml
-Sitemap: https://wolhyong.github.io/sitemap.xml
-Sitemap: https://wolhyong.github.io/feed.xml
 
 # AI Crawlers — 허용 (GEO/AEO 지원)
 User-agent: GPTBot
